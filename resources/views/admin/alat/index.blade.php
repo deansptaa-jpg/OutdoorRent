@@ -1,13 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Alat | OutdoorRent</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
@@ -23,7 +25,9 @@
             --border: #e5ece5;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -60,7 +64,7 @@
             display: grid;
             place-items: center;
             border-radius: 10px;
-            background: rgba(255,255,255,.12);
+            background: rgba(255, 255, 255, .12);
             color: #b1d8bd;
             font-size: 22px;
         }
@@ -72,12 +76,14 @@
             letter-spacing: -.7px;
         }
 
-        .brand-name span { color: #95d4b3; }
+        .brand-name span {
+            color: #95d4b3;
+        }
 
         .menu-label {
             padding: 0 12px;
             margin-bottom: 12px;
-            color: rgba(255,255,255,.45);
+            color: rgba(255, 255, 255, .45);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.4px;
@@ -96,14 +102,16 @@
             gap: 13px;
             padding: 12px 14px;
             border-radius: 9px;
-            color: rgba(255,255,255,.68);
+            color: rgba(255, 255, 255, .68);
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
             transition: .2s;
         }
 
-        .sidebar-menu a i { font-size: 18px; }
+        .sidebar-menu a i {
+            font-size: 18px;
+        }
 
         .sidebar-menu a:hover,
         .sidebar-menu a.active {
@@ -114,7 +122,7 @@
         .sidebar-bottom {
             margin-top: auto;
             padding: 15px 10px 5px;
-            border-top: 1px solid rgba(255,255,255,.13);
+            border-top: 1px solid rgba(255, 255, 255, .13);
         }
 
         .admin-card {
@@ -154,14 +162,16 @@
             padding: 11px 12px;
             border: 0;
             border-radius: 8px;
-            background: rgba(255,255,255,.09);
+            background: rgba(255, 255, 255, .09);
             color: white;
             font-size: 12px;
             font-weight: 600;
             transition: .2s;
         }
 
-        .logout-btn:hover { background: rgba(255,255,255,.17); }
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, .17);
+        }
 
         /* MAIN */
         .main-wrapper {
@@ -178,7 +188,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 0 35px;
-            background: rgba(255,255,255,.9);
+            background: rgba(255, 255, 255, .9);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border);
         }
@@ -192,7 +202,9 @@
             font-weight: 600;
         }
 
-        .breadcrumb-text strong { color: var(--text); }
+        .breadcrumb-text strong {
+            color: var(--text);
+        }
 
         .top-profile {
             display: flex;
@@ -200,7 +212,9 @@
             gap: 11px;
         }
 
-        .top-profile-info { text-align: right; }
+        .top-profile-info {
+            text-align: right;
+        }
 
         .top-profile-info strong {
             display: block;
@@ -307,7 +321,7 @@
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(25,55,35,.025);
+            box-shadow: 0 3px 12px rgba(25, 55, 35, .025);
         }
 
         .stat-top {
@@ -362,7 +376,7 @@
             background: white;
             border: 1px solid var(--border);
             border-radius: 13px;
-            box-shadow: 0 3px 12px rgba(25,55,35,.025);
+            box-shadow: 0 3px 12px rgba(25, 55, 35, .025);
         }
 
         .table-heading {
@@ -433,18 +447,24 @@
             outline: none;
         }
 
-        .search-box input { padding-left: 36px; }
+        .search-box input {
+            padding-left: 36px;
+        }
 
         .search-box input:focus,
         .filter-select:focus {
             border-color: #8eaf96;
             background: white;
-            box-shadow: 0 0 0 3px rgba(44,105,78,.08);
+            box-shadow: 0 0 0 3px rgba(44, 105, 78, .08);
         }
 
-        .filter-select { width: 175px; }
+        .filter-select {
+            width: 175px;
+        }
 
-        .table-responsive { padding: 0 15px; }
+        .table-responsive {
+            padding: 0 15px;
+        }
 
         .table {
             margin: 0;
@@ -471,7 +491,9 @@
             vertical-align: middle;
         }
 
-        .table tbody tr:hover { background: #f9fcf9; }
+        .table tbody tr:hover {
+            background: #f9fcf9;
+        }
 
         .number-cell {
             color: #9ba69d !important;
@@ -641,43 +663,118 @@
         }
 
         @media (max-width: 1200px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-            .content { padding: 27px 25px; }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                padding: 27px 25px;
+            }
         }
 
         @media (max-width: 991px) {
-            .sidebar { width: 75px; padding: 23px 9px; }
-            .brand { justify-content: center; padding: 0; }
+            .sidebar {
+                width: 75px;
+                padding: 23px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
             .brand-name,
             .menu-label,
             .sidebar-menu a span,
             .admin-info,
-            .logout-btn span { display: none; }
-            .sidebar-menu a { justify-content: center; padding: 13px 8px; }
-            .sidebar-menu a i { font-size: 20px; }
-            .admin-card { justify-content: center; }
-            .logout-btn { justify-content: center; }
-            .main-wrapper { margin-left: 75px; }
+            .logout-btn span {
+                display: none;
+            }
+
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 13px 8px;
+            }
+
+            .sidebar-menu a i {
+                font-size: 20px;
+            }
+
+            .admin-card {
+                justify-content: center;
+            }
+
+            .logout-btn {
+                justify-content: center;
+            }
+
+            .main-wrapper {
+                margin-left: 75px;
+            }
         }
 
         @media (max-width: 650px) {
-            .topbar { padding: 0 17px; }
-            .content { padding: 22px 15px; }
-            .page-heading { align-items: flex-start; flex-direction: column; }
-            .page-heading h1 { font-size: 22px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .stat-card { padding: 14px; }
-            .stat-number { font-size: 23px; }
-            .toolbar { align-items: stretch; flex-direction: column; }
-            .search-box { max-width: none; }
-            .filter-select { width: 100%; }
-            .table-heading { padding: 17px; }
-            .table-footer { align-items: flex-start; flex-direction: column; }
-            .top-profile-info { display: none; }
+            .topbar {
+                padding: 0 17px;
+            }
+
+            .content {
+                padding: 22px 15px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .page-heading h1 {
+                font-size: 22px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-number {
+                font-size: 23px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+
+            .table-heading {
+                padding: 17px;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .top-profile-info {
+                display: none;
+            }
         }
 
         @media (max-width: 380px) {
-            .stats-grid { grid-template-columns: 1fr; }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -697,6 +794,7 @@
         <div class="menu-label">Navigasi Utama</div>
 
         <nav class="sidebar-menu">
+
             <a href="{{ route('admin.alat.index') }}" class="active">
                 <i class="bi bi-box-seam"></i>
                 <span>Kelola Alat</span>
@@ -707,10 +805,16 @@
                 <span>Data Penyewaan</span>
             </a>
 
+            <a href="{{ route('admin.pembayaran.index') }}">
+                <i class="bi bi-credit-card"></i>
+                <span>Data Pembayaran</span>
+            </a>
+
             <a href="{{ route('alat.index') }}">
                 <i class="bi bi-shop"></i>
                 <span>Lihat Katalog</span>
             </a>
+
         </nav>
 
         <div class="sidebar-bottom">
@@ -889,8 +993,7 @@
 
                     <div class="search-box">
                         <i class="bi bi-search"></i>
-                        <input type="text" id="searchInput"
-                            placeholder="Cari nama alat outdoor...">
+                        <input type="text" id="searchInput" placeholder="Cari nama alat outdoor...">
                     </div>
 
                     <select class="filter-select" id="categoryFilter">
@@ -950,10 +1053,8 @@
                                     }
                                 @endphp
 
-                                <tr class="alat-row"
-                                    data-name="{{ strtolower($alat->nama_alat) }}"
-                                    data-category="{{ strtolower($alat->kategori) }}"
-                                    data-stock="{{ $statusStok }}">
+                                <tr class="alat-row" data-name="{{ strtolower($alat->nama_alat) }}"
+                                    data-category="{{ strtolower($alat->kategori) }}" data-stock="{{ $statusStok }}">
 
                                     <td class="number-cell">
                                         {{ $loop->iteration }}
@@ -1014,20 +1115,18 @@
                                     <td>
                                         <div class="action-group">
 
-                                            <a href="{{ route('admin.alat.edit', $alat->id) }}"
-                                                class="btn-edit" title="Ubah Alat">
+                                            <a href="{{ route('admin.alat.edit', $alat->id) }}" class="btn-edit"
+                                                title="Ubah Alat">
                                                 <i class="bi bi-pencil"></i>
                                             </a>
 
-                                            <form action="{{ route('admin.alat.destroy', $alat->id) }}"
-                                                method="POST"
+                                            <form action="{{ route('admin.alat.destroy', $alat->id) }}" method="POST"
                                                 onsubmit="return confirm('Yakin ingin menghapus {{ $alat->nama_alat }}?')">
 
                                                 @csrf
                                                 @method('DELETE')
 
-                                                <button type="submit" class="btn-delete"
-                                                    title="Hapus Alat">
+                                                <button type="submit" class="btn-delete" title="Hapus Alat">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
 
@@ -1144,4 +1243,5 @@
     </script>
 
 </body>
+
 </html>

@@ -6,16 +6,25 @@ use App\Models\Alat;
 use App\Models\Penyewaan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 
 class PenyewaanController extends Controller
 {
+    // ==========================================
+    // FORM PEMESANAN
+    // ==========================================
+
     public function create($id)
     {
         $alat = Alat::findOrFail($id);
 
         return view('penyewaan.create', compact('alat'));
     }
+
+    // ==========================================
+    // MENYIMPAN PEMESANAN
+    // ==========================================
 
     public function store(Request $request)
     {
@@ -58,7 +67,7 @@ class PenyewaanController extends Controller
 
         try {
             // Simpan data penyewaan
-            Penyewaan::create([
+            $penyewaan = Penyewaan::create([
                 'alat_id' => $alat->id,
                 'nama_penyewa' => $request->nama_penyewa,
                 'no_hp' => $request->no_hp,
@@ -68,7 +77,9 @@ class PenyewaanController extends Controller
                 'jumlah' => $request->jumlah,
                 'total_harga' => $totalHarga,
                 'status' => 'menunggu',
+                'status_token' => Str::random(64),
             ]);
+
         } catch (\Throwable $e) {
             // Hapus foto jika penyimpanan data gagal
             Storage::disk('local')->delete($fotoKtp);
@@ -76,8 +87,69 @@ class PenyewaanController extends Controller
             throw $e;
         }
 
+        // Arahkan pelanggan ke halaman status pesanan
         return redirect()
-            ->route('alat.index')
-            ->with('success', 'Pemesanan berhasil dibuat! Menunggu konfirmasi admin.');
+            ->route('penyewaan.status', $penyewaan->status_token)
+            ->with(
+                'success',
+                'Pemesanan berhasil dibuat! Silakan tunggu konfirmasi admin.'
+            );
+    }
+
+    // ==========================================
+    // STATUS PESANAN PELANGGAN
+    // ==========================================
+
+    public function status($token)
+    {
+        $penyewaan = Penyewaan::with([
+            'alat',
+            'pembayaran'
+        ])
+            ->where('status_token', $token)
+            ->firstOrFail();
+
+        return view('penyewaan.status', compact('penyewaan'));
+    }
+
+    // ==========================================
+    // FORM CEK STATUS PESANAN
+    // ==========================================
+
+    public function cekStatusForm()
+    {
+        return view('penyewaan.cek-status');
+    }
+
+    // ==========================================
+    // MENCARI STATUS PESANAN
+    // ==========================================
+
+    public function cekStatusCari(Request $request)
+    {
+        $request->validate([
+            'status_token' => 'required|string|size:64',
+        ], [
+            'status_token.required' => 'Kode akses pesanan wajib diisi.',
+            'status_token.size' => 'Kode akses pesanan tidak valid.',
+        ]);
+
+        $penyewaan = Penyewaan::where(
+            'status_token',
+            $request->status_token
+        )->first();
+
+        if (!$penyewaan) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'status_token' => 'Pesanan tidak ditemukan. Periksa kembali kode akses kamu.',
+                ]);
+        }
+
+        return redirect()->route(
+            'penyewaan.status',
+            $penyewaan->status_token
+        );
     }
 }

@@ -19,10 +19,18 @@ class Penyewaan extends Model
         'jumlah',
         'total_harga',
         'status',
+        'status_token',
     ];
 
+    // Relasi ke alat
     public function alat()
     {
         return $this->belongsTo(Alat::class);
+    }
+
+    // Relasi ke pembayaran
+    public function pembayaran()
+    {
+        return $this->hasOne(Pembayaran::class, 'penyewaan_id');
     }
 }

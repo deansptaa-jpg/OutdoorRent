@@ -4,34 +4,38 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Penyewaan;
+use App\Models\Pembayaran;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class PenyewaanController extends Controller
 {
     // Menampilkan daftar penyewaan
     public function index()
     {
-        $penyewaans = Penyewaan::with('alat')
+        $penyewaans = Penyewaan::with(['alat', 'pembayaran'])
             ->latest()
             ->get();
 
         return view('admin.penyewaan.index', compact('penyewaans'));
     }
 
-    // Menyetujui penyewaan
+    // Menyetujui penyewaan dan membuat tagihan pembayaran
     public function setujui($id)
     {
         $hasil = DB::transaction(function () use ($id) {
+
             $penyewaan = Penyewaan::whereKey($id)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Hanya pesanan berstatus menunggu yang dapat disetujui
+            // Periksa status penyewaan
             if ($penyewaan->status !== 'menunggu') {
                 return 'sudah_diproses';
             }
 
+            // Periksa data alat
             $alat = $penyewaan->alat()
                 ->lockForUpdate()
                 ->first();
@@ -40,21 +44,35 @@ class PenyewaanController extends Controller
                 return 'alat_tidak_ditemukan';
             }
 
-            // Pastikan stok masih mencukupi
+            // Periksa ketersediaan stok
             if ($alat->stok < $penyewaan->jumlah) {
                 return 'stok_tidak_cukup';
             }
 
-            // Kurangi stok dan setujui pesanan
+            // Kurangi stok alat
             $alat->stok -= $penyewaan->jumlah;
             $alat->save();
 
+            // Ubah status penyewaan
             $penyewaan->status = 'disetujui';
             $penyewaan->save();
+
+            // Buat tagihan pembayaran
+            Pembayaran::firstOrCreate(
+                [
+                    'penyewaan_id' => $penyewaan->id,
+                ],
+                [
+                    'access_token' => Str::random(64),
+                    'jumlah_bayar' => $penyewaan->total_harga,
+                    'status' => 'belum_dibayar',
+                ]
+            );
 
             return 'berhasil';
         });
 
+        // Pesanan sudah diproses
         if ($hasil === 'sudah_diproses') {
             return back()->with(
                 'error',
@@ -62,6 +80,7 @@ class PenyewaanController extends Controller
             );
         }
 
+        // Alat tidak ditemukan
         if ($hasil === 'alat_tidak_ditemukan') {
             return back()->with(
                 'error',
@@ -69,6 +88,7 @@ class PenyewaanController extends Controller
             );
         }
 
+        // Stok tidak mencukupi
         if ($hasil === 'stok_tidak_cukup') {
             return back()->with(
                 'error',
@@ -78,7 +98,7 @@ class PenyewaanController extends Controller
 
         return back()->with(
             'success',
-            'Pesanan berhasil disetujui dan stok alat telah diperbarui.'
+            'Pesanan berhasil disetujui dan tagihan pembayaran berhasil dibuat.'
         );
     }
 
@@ -112,12 +132,28 @@ class PenyewaanController extends Controller
             abort(404, 'Foto KTP tidak tersedia.');
         }
 
-        if (!Storage::disk('local')->exists($penyewaan->foto_ktp)) {
+        $disk = Storage::disk('local');
+
+        if (!$disk->exists($penyewaan->foto_ktp)) {
             abort(404, 'File foto KTP tidak ditemukan.');
         }
 
-        return response()->file(
-            Storage::disk('local')->path($penyewaan->foto_ktp)
+        // Ambil isi file
+        $file = $disk->get($penyewaan->foto_ktp);
+
+        // Tentukan format gambar
+        $extension = strtolower(
+            pathinfo($penyewaan->foto_ktp, PATHINFO_EXTENSION)
         );
+
+        $mimeType = match ($extension) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            default => 'application/octet-stream',
+        };
+
+        return response($file)
+            ->header('Content-Type', $mimeType)
+            ->header('Content-Disposition', 'inline');
     }
 }

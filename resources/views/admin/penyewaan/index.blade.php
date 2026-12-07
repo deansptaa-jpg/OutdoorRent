@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,16 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Daftar Penyewaan - OutdoorRent</title>
+    <title>Data Penyewaan | OutdoorRent</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+        rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         :root {
@@ -38,7 +35,6 @@
         }
 
         /* SIDEBAR */
-
         .sidebar {
             position: fixed;
             top: 0;
@@ -49,7 +45,7 @@
             padding: 30px 20px;
             display: flex;
             flex-direction: column;
-            z-index: 100;
+            z-index: 1000;
         }
 
         .brand {
@@ -76,7 +72,7 @@
         .menu-label {
             padding: 0 12px;
             margin-bottom: 13px;
-            color: rgba(255,255,255,.45);
+            color: rgba(255, 255, 255, .45);
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -94,7 +90,7 @@
             gap: 13px;
             padding: 12px 14px;
             border-radius: 8px;
-            color: rgba(255,255,255,.72);
+            color: rgba(255, 255, 255, .72);
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
@@ -107,13 +103,13 @@
 
         .sidebar-menu a:hover,
         .sidebar-menu a.active {
-            background: rgba(255,255,255,.13);
+            background: rgba(255, 255, 255, .13);
             color: white;
         }
 
         .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid rgba(255,255,255,.14);
+            border-top: 1px solid rgba(255, 255, 255, .14);
             padding-top: 20px;
         }
 
@@ -128,7 +124,7 @@
             width: 100%;
             border: none;
             background: transparent;
-            color: rgba(255,255,255,.75);
+            color: rgba(255, 255, 255, .75);
             padding: 11px 14px;
             font-size: 13px;
             font-weight: 600;
@@ -138,12 +134,11 @@
         }
 
         .logout-btn:hover {
-            background: rgba(255,255,255,.12);
+            background: rgba(255, 255, 255, .12);
             color: white;
         }
 
         /* MAIN CONTENT */
-
         .main-content {
             margin-left: 250px;
             padding: 35px 40px;
@@ -181,12 +176,12 @@
         .profile-icon {
             width: 39px;
             height: 39px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             border-radius: 50%;
             background: #e4ede3;
             color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 18px;
         }
 
@@ -202,7 +197,6 @@
         }
 
         /* SUMMARY */
-
         .summary-card {
             background: white;
             border: 1px solid var(--border);
@@ -237,7 +231,6 @@
         }
 
         /* TABLE CARD */
-
         .table-card {
             background: white;
             border: 1px solid var(--border);
@@ -336,7 +329,6 @@
         }
 
         /* KTP BUTTON */
-
         .btn-ktp {
             display: inline-flex;
             align-items: center;
@@ -357,7 +349,6 @@
         }
 
         /* STATUS */
-
         .status {
             display: inline-block;
             padding: 6px 10px;
@@ -387,7 +378,6 @@
         }
 
         /* ACTION BUTTONS */
-
         .action-group {
             display: flex;
             align-items: center;
@@ -435,7 +425,6 @@
         }
 
         /* EMPTY STATE */
-
         .empty-state {
             padding: 55px 20px !important;
             text-align: center;
@@ -461,14 +450,12 @@
         }
 
         /* ALERT */
-
         .alert {
             border-radius: 8px;
             font-size: 12px;
         }
 
         /* FOOTER */
-
         .page-footer {
             margin-top: 28px;
             text-align: center;
@@ -477,7 +464,6 @@
         }
 
         /* RESPONSIVE */
-
         @media (max-width: 991px) {
             .sidebar {
                 width: 75px;
@@ -565,6 +551,12 @@
                 <span>Data Penyewaan</span>
             </a>
 
+            <!-- MENU DATA PEMBAYARAN -->
+            <a href="{{ route('admin.pembayaran.index') }}">
+                <i class="bi bi-credit-card"></i>
+                <span>Data Pembayaran</span>
+            </a>
+
             <a href="{{ route('alat.index') }}">
                 <i class="bi bi-shop"></i>
                 <span>Lihat Katalog</span>
@@ -577,9 +569,8 @@
             <form action="{{ route('admin.logout') }}" method="POST">
                 @csrf
 
-                <button type="submit"
-                        class="logout-btn"
-                        onclick="return confirm('Yakin ingin keluar dari akun admin?')">
+                <button type="submit" class="logout-btn"
+                    onclick="return confirm('Yakin ingin keluar dari akun admin?')">
 
                     <i class="bi bi-box-arrow-left"></i>
                     <span>Logout</span>
@@ -625,10 +616,7 @@
                 <i class="bi bi-check-circle me-2"></i>
                 {{ session('success') }}
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
 
@@ -639,10 +627,7 @@
                 <i class="bi bi-exclamation-circle me-2"></i>
                 {{ session('error') }}
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
 
@@ -665,12 +650,10 @@
         <div class="row">
 
             <div class="col-md-6 col-lg-4">
-
                 <div class="summary-card d-flex justify-content-between align-items-center">
 
                     <div>
                         <div class="summary-label">Total Pesanan</div>
-
                         <div class="summary-number">
                             {{ $penyewaans->count() }}
                         </div>
@@ -681,16 +664,14 @@
                     </div>
 
                 </div>
-
             </div>
 
-            <div class="col-md-6 col-lg-4">
 
+            <div class="col-md-6 col-lg-4">
                 <div class="summary-card d-flex justify-content-between align-items-center">
 
                     <div>
                         <div class="summary-label">Menunggu Persetujuan</div>
-
                         <div class="summary-number">
                             {{ $penyewaans->where('status', 'menunggu')->count() }}
                         </div>
@@ -701,16 +682,14 @@
                     </div>
 
                 </div>
-
             </div>
 
-            <div class="col-md-6 col-lg-4">
 
+            <div class="col-md-6 col-lg-4">
                 <div class="summary-card d-flex justify-content-between align-items-center">
 
                     <div>
                         <div class="summary-label">Pesanan Disetujui</div>
-
                         <div class="summary-number">
                             {{ $penyewaans->where('status', 'disetujui')->count() }}
                         </div>
@@ -721,7 +700,6 @@
                     </div>
 
                 </div>
-
             </div>
 
         </div>
@@ -785,15 +763,13 @@
                                     {{ $penyewaan->no_hp }}
                                 </td>
 
+
                                 <!-- FOTO KTP -->
                                 <td>
-
                                     @if ($penyewaan->foto_ktp)
 
-                                        <a href="{{ route('admin.penyewaan.foto-ktp', $penyewaan->id) }}"
-                                           target="_blank"
-                                           rel="noopener noreferrer"
-                                           class="btn-ktp">
+                                        <a href="{{ route('admin.penyewaan.foto-ktp', $penyewaan->id) }}" target="_blank"
+                                            rel="noopener noreferrer" class="btn-ktp">
 
                                             <i class="bi bi-image"></i>
                                             Lihat KTP
@@ -807,8 +783,8 @@
                                         </span>
 
                                     @endif
-
                                 </td>
+
 
                                 <td>
                                     {{ $penyewaan->alat->nama_alat ?? 'Alat tidak ditemukan' }}
@@ -874,9 +850,8 @@
 
                                         <div class="action-group">
 
-                                            <form action="{{ route('admin.penyewaan.setujui', $penyewaan->id) }}"
-                                                  method="POST"
-                                                  onsubmit="return confirm('Setujui pesanan ini? Stok alat akan dikurangi sesuai jumlah pesanan.')">
+                                            <form action="{{ route('admin.penyewaan.setujui', $penyewaan->id) }}" method="POST"
+                                                onsubmit="return confirm('Setujui pesanan ini? Stok alat akan dikurangi sesuai jumlah pesanan.')">
 
                                                 @csrf
                                                 @method('PATCH')
@@ -889,9 +864,8 @@
                                             </form>
 
 
-                                            <form action="{{ route('admin.penyewaan.tolak', $penyewaan->id) }}"
-                                                  method="POST"
-                                                  onsubmit="return confirm('Yakin ingin menolak pesanan ini?')">
+                                            <form action="{{ route('admin.penyewaan.tolak', $penyewaan->id) }}" method="POST"
+                                                onsubmit="return confirm('Yakin ingin menolak pesanan ini?')">
 
                                                 @csrf
                                                 @method('PATCH')
@@ -921,7 +895,6 @@
                         @empty
 
                             <tr>
-
                                 <td colspan="11" class="empty-state">
 
                                     <i class="bi bi-inbox"></i>
@@ -933,7 +906,6 @@
                                     </p>
 
                                 </td>
-
                             </tr>
 
                         @endforelse
@@ -950,8 +922,7 @@
         <!-- BACK BUTTON -->
         <div class="mt-3">
 
-            <a href="{{ route('admin.alat.index') }}"
-               class="btn btn-outline-secondary btn-sm">
+            <a href="{{ route('admin.alat.index') }}" class="btn btn-outline-secondary btn-sm">
 
                 <i class="bi bi-arrow-left me-1"></i>
                 Kembali ke Kelola Alat
@@ -974,4 +945,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>
