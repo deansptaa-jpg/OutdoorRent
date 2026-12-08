@@ -16,6 +16,8 @@
             --secondary: #789477;
             --dark: #17251c;
             --light: #f7f8f5;
+            --muted: #7b887e;
+            --border: #e8ece7;
         }
 
         * {
@@ -26,6 +28,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 30px;
         }
 
         body {
@@ -38,7 +41,9 @@
             text-decoration: none;
         }
 
-        /* HERO */
+        /* =================================
+           HERO - TIDAK DIUBAH
+        ================================= */
 
         .hero {
             min-height: 100vh;
@@ -49,7 +54,7 @@
             color: white;
         }
 
-        /* NAVBAR */
+        /* NAVBAR - TIDAK DIUBAH */
 
         .hero-navbar {
             position: absolute;
@@ -75,9 +80,9 @@
             align-items: center;
             gap: 5px;
             padding: 8px;
-            border: 1px solid rgba(255,255,255,.35);
+            border: 1px solid rgba(255, 255, 255, .35);
             border-radius: 50px;
-            background: rgba(255,255,255,.13);
+            background: rgba(255, 255, 255, .13);
             backdrop-filter: blur(15px);
         }
 
@@ -85,13 +90,13 @@
             color: white;
             font-size: 13px;
             font-weight: 600;
-            padding: 10px 15px;
+            padding: 10px 13px;
             border-radius: 30px;
             transition: .3s;
         }
 
         .nav-pill a:hover {
-            background: rgba(255,255,255,.2);
+            background: rgba(255, 255, 255, .2);
         }
 
         .nav-actions {
@@ -107,7 +112,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: rgba(255,255,255,.2);
+            background: rgba(255, 255, 255, .2);
             color: white;
             transition: .3s;
         }
@@ -130,7 +135,7 @@
         }
 
         .hero-content h1 {
-            max-width: 800px;
+            max-width: 850px;
             font-size: clamp(40px, 5.5vw, 68px);
             font-weight: 800;
             line-height: 1.08;
@@ -143,7 +148,7 @@
             max-width: 530px;
             font-size: 15px;
             line-height: 1.8;
-            color: rgba(255,255,255,.9);
+            color: rgba(255, 255, 255, .9);
             margin-bottom: 25px;
         }
 
@@ -194,7 +199,7 @@
 
         .know-more {
             color: white;
-            border: 1px solid rgba(255,255,255,.7);
+            border: 1px solid rgba(255, 255, 255, .7);
             padding: 10px 20px;
             border-radius: 30px;
             font-size: 12px;
@@ -222,40 +227,50 @@
             font-size: 19px;
         }
 
-        /* SECTION */
+        /* =================================
+           GENERAL SECTION
+        ================================= */
 
         .section {
-            padding: 90px 0;
+            padding: 95px 0;
         }
 
         .section-heading {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
 
         .section-heading span {
+            display: inline-block;
             color: var(--secondary);
+            background: #eaf1e9;
             text-transform: uppercase;
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 11px;
+            font-weight: 800;
             letter-spacing: 2px;
+            padding: 9px 16px;
+            border-radius: 30px;
         }
 
         .section-heading h2 {
             color: var(--primary);
             font-size: 36px;
             font-weight: 800;
-            margin-top: 12px;
-            letter-spacing: -1px;
+            margin-top: 16px;
+            letter-spacing: -1.2px;
         }
 
         .section-heading p {
             color: #777;
             font-size: 14px;
-            margin-top: 12px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin: 12px auto 0;
         }
 
-        /* CATEGORY */
+        /* =================================
+           CATEGORY - TIDAK DIUBAH
+        ================================= */
 
         .category-card {
             position: relative;
@@ -275,7 +290,7 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,.75));
+            background: linear-gradient(transparent, rgba(0, 0, 0, .75));
         }
 
         .category-card:hover {
@@ -289,133 +304,593 @@
             font-weight: 700;
         }
 
-        /* SERVICE */
+        /* =================================
+           CARA MENYEWA - UPGRADE
+        ================================= */
 
-        .service-section {
-            background: #eef2ec;
+        #cara-penyewaan {
+            background: #fff;
         }
 
-        .service-card {
-            padding: 30px;
+        .rental-step {
+            position: relative;
+            height: 100%;
             background: white;
-            border-radius: 12px;
+            border: 1px solid #e7ece5;
+            border-radius: 18px;
+            padding: 27px 22px;
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .rental-step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary);
+            transition: .3s;
+        }
+
+        .rental-step:hover {
+            transform: translateY(-7px);
+            border-color: #cbdaca;
+            box-shadow: 0 15px 35px rgba(35, 75, 53, .09);
+        }
+
+        .rental-step:hover::before {
             height: 100%;
         }
 
-        .service-card i {
-            font-size: 30px;
-            color: var(--primary);
+        .rental-step-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
         }
 
-        .service-card h5 {
+        .rental-step-icon {
+            width: 53px;
+            height: 53px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf1e9;
             color: var(--primary);
-            font-weight: 700;
-            margin-top: 20px;
+            border-radius: 15px;
+            font-size: 23px;
         }
 
-        .service-card p {
-            color: #777;
+        .rental-step-number {
+            font-size: 31px;
+            font-weight: 800;
+            color: #e3eae1;
+        }
+
+        .rental-step h5 {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .rental-step p {
+            color: var(--muted);
             font-size: 13px;
             line-height: 1.8;
             margin: 0;
         }
 
-        /* STEPS */
+        .rental-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            background: #f2f6f0;
+            color: var(--primary);
+            border: 1px solid #e2eae0;
+            border-radius: 12px;
+            padding: 14px 19px;
+            font-size: 13px;
+            margin-top: 35px;
+        }
 
-        .step-number {
-            width: 45px;
-            height: 45px;
+        /* =================================
+           TENTANG KAMI - UPGRADE
+        ================================= */
+
+        .about-section {
+            background:
+                radial-gradient(circle at 5% 10%, rgba(120, 148, 119, .12), transparent 30%),
+                #f0f4ee;
+            overflow: hidden;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            padding: 12px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 18px 50px rgba(23, 53, 34, .09);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 510px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .about-image-label {
+            position: absolute;
+            bottom: 28px;
+            left: 28px;
+            background: rgba(35, 75, 53, .94);
+            color: white;
+            padding: 18px 23px;
+            border-radius: 13px;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-image-label h5 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .about-image-label p {
+            font-size: 12px;
+            margin: 0;
+            color: #dce8dc;
+        }
+
+        .about-content {
+            padding-left: 15px;
+        }
+
+        .about-subtitle {
+            display: inline-block;
+            color: var(--secondary);
+            background: #e1ebdf;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .about-content h2 {
+            color: var(--primary);
+            font-size: 37px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+        }
+
+        .about-content > p {
+            color: #707970;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, .75);
+            padding: 14px;
+            border-radius: 13px;
+            border: 1px solid #e5ebe3;
+            transition: .3s;
+        }
+
+        .about-feature:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .04);
+        }
+
+        .about-feature-icon {
+            width: 47px;
+            height: 47px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #dce8dc;
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 19px;
+        }
+
+        .about-feature h6 {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .about-feature span {
+            color: #858b84;
+            font-size: 12px;
+        }
+
+        .about-content .hero-button {
+            margin-top: 25px;
+        }
+
+        /* =================================
+           LOKASI - UPGRADE
+        ================================= */
+
+        .location-section {
+            background: #f4f6f2;
+        }
+
+        .location-wrapper {
+            background: white;
+            border-radius: 22px;
+            padding: 13px;
+            box-shadow: 0 15px 45px rgba(23, 53, 34, .07);
+            border: 1px solid #edf0eb;
+        }
+
+        .location-info {
+            height: 100%;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eaf1e9;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 9px 14px;
+            border-radius: 30px;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .location-info h3 {
+            color: var(--primary);
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .location-description {
+            color: #858b84;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 17px 0;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .location-detail:last-of-type {
+            border-bottom: none;
+        }
+
+        .location-detail i {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf1e9;
+            color: var(--primary);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .location-detail h6 {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .location-detail p {
+            color: #858b84;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .location-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
             background: var(--primary);
             color: white;
-            border-radius: 50%;
+            padding: 14px 21px;
+            border-radius: 10px;
+            font-size: 12px;
             font-weight: 700;
-            margin-bottom: 18px;
+            transition: .3s;
+            margin-top: 22px;
+            width: fit-content;
         }
 
-        .step-card h5 {
+        .location-button:hover {
+            background: #172f21;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(35, 75, 53, .2);
+        }
+
+        .location-map-wrapper {
+            position: relative;
+            height: 100%;
+            min-height: 480px;
+            overflow: hidden;
+            border-radius: 17px;
+        }
+
+        .location-map {
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            border: 0;
+            display: block;
+        }
+
+        .location-map-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, .96);
+            padding: 13px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        }
+
+        .location-map-caption i {
             color: var(--primary);
-            font-weight: 700;
-            font-size: 16px;
+            font-size: 20px;
         }
 
-        .step-card p {
-            color: #777;
-            font-size: 13px;
-            line-height: 1.7;
+        .location-map-caption h6 {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            margin: 0;
         }
 
-        /* CTA */
+        .location-map-caption span {
+            color: #858b84;
+            font-size: 11px;
+        }
+
+        /* =================================
+           CTA
+        ================================= */
+
+        .cta-section {
+            padding: 75px 0;
+            background: white;
+        }
 
         .cta-box {
-            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(120deg, rgba(23, 59, 41, .98), rgba(35, 75, 53, .93)),
+                url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1200') center/cover;
             color: white;
-            border-radius: 18px;
-            padding: 65px 25px;
+            border-radius: 22px;
+            padding: 70px 25px;
             text-align: center;
+        }
+
+        .cta-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .13);
+            color: white;
+            border-radius: 16px;
+            font-size: 25px;
+            margin: 0 auto 20px;
         }
 
         .cta-box h2 {
             font-weight: 800;
             font-size: 34px;
+            letter-spacing: -1px;
         }
 
         .cta-box p {
+            max-width: 520px;
+            margin: 15px auto 25px;
             color: #d9e3da;
             font-size: 14px;
-            margin: 15px 0 25px;
+            line-height: 1.8;
         }
 
         .cta-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
             background: white;
             color: var(--primary);
-            padding: 12px 25px;
+            padding: 13px 25px;
             border-radius: 30px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 13px;
+            transition: .3s;
         }
 
         .cta-button:hover {
             background: #e9eee8;
             color: var(--primary);
+            transform: translateY(-3px);
         }
 
-        /* FOOTER */
+        /* =================================
+           FOOTER / KONTAK - UPGRADE
+        ================================= */
 
         footer {
-            background: #14251a;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(120, 148, 119, .15), transparent 30%),
+                #14251a;
             color: white;
-            padding: 55px 0 20px;
+            padding: 65px 0 22px;
         }
 
-        footer h4 {
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 23px;
             font-weight: 800;
+            margin-bottom: 15px;
         }
 
-        footer p,
-        footer a {
+        .footer-brand i {
+            color: #a9c5a8;
+            font-size: 25px;
+        }
+
+        .footer-description {
+            max-width: 360px;
             color: #bdc9bf;
             font-size: 13px;
             line-height: 1.9;
         }
 
-        footer a:hover {
+        .footer-heading {
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 13px;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #bdc9bf;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .footer-contact-item > i {
+            width: 37px;
+            height: 37px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .1);
+            color: #c2d5bd;
+            border-radius: 10px;
+        }
+
+        .footer-contact-item p {
+            margin: 0;
+            color: #bdc9bf;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-contact-item a {
+            color: #bdc9bf;
+            transition: .2s;
+        }
+
+        .footer-contact-item a:hover {
             color: white;
         }
 
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 37px;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .footer-social a:hover {
+            background: #789477;
+            transform: translateY(-4px);
+        }
+
         .footer-bottom {
-            border-top: 1px solid #34483a;
-            padding-top: 20px;
-            margin-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            padding-top: 22px;
+            margin-top: 45px;
             text-align: center;
             color: #aab9ad;
             font-size: 12px;
         }
 
-        /* RESPONSIVE */
+        /* =================================
+           RESPONSIVE
+        ================================= */
 
         @media(max-width: 991px) {
             .hero-navbar {
@@ -436,11 +911,29 @@
             .social-links {
                 display: none;
             }
+
+            .about-content {
+                padding-left: 0;
+            }
+
+            .about-content h2 {
+                font-size: 32px;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+
+            .location-map-wrapper,
+            .location-map {
+                min-height: 370px;
+            }
         }
 
         @media(max-width: 576px) {
             .hero-content h1 {
                 font-size: 40px;
+                letter-spacing: -1px;
             }
 
             .hero-content p {
@@ -464,13 +957,60 @@
             .section-heading h2 {
                 font-size: 28px;
             }
+
+            .about-content h2 {
+                font-size: 29px;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .about-image-label {
+                left: 15px;
+                bottom: 15px;
+            }
+
+            .location-wrapper {
+                padding: 10px;
+            }
+
+            .location-info {
+                padding: 22px 13px;
+            }
+
+            .location-info h3 {
+                font-size: 25px;
+            }
+
+            .location-map-wrapper,
+            .location-map {
+                min-height: 300px;
+            }
+
+            .cta-box {
+                padding: 55px 20px;
+            }
+
+            .cta-box h2 {
+                font-size: 27px;
+            }
+
+            .rental-note {
+                align-items: flex-start;
+                text-align: left;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- HERO DAN NAVBAR -->
+    <!-- =================================
+         HERO DAN NAVBAR
+         TIDAK DIUBAH
+    ================================= -->
+
     <section class="hero" id="beranda">
 
         <header class="hero-navbar">
@@ -490,8 +1030,9 @@
                         <nav class="nav-pill">
                             <a href="{{ route('home') }}">Beranda</a>
                             <a href="{{ route('alat.index') }}">Katalog</a>
-                            <a href="#keunggulan">Service</a>
+                            <a href="#tentang">Tentang Kami</a>
                             <a href="#cara-penyewaan">Cara Sewa</a>
+                            <a href="#lokasi">Lokasi</a>
                             <a href="#kontak">Contact</a>
                         </nav>
 
@@ -499,6 +1040,7 @@
 
                     <div class="col-lg-3 d-flex justify-content-end">
                         <div class="nav-actions">
+
                             <a href="{{ route('alat.index') }}" class="nav-icon" title="Katalog">
                                 <i class="bi bi-search"></i>
                             </a>
@@ -506,6 +1048,7 @@
                             <a href="{{ route('alat.index') }}" class="nav-icon" title="Lihat peralatan">
                                 <i class="bi bi-bag"></i>
                             </a>
+
                         </div>
                     </div>
 
@@ -517,7 +1060,7 @@
         <div class="hero-content">
 
             <h1>
-                Equip Yourself with the Best Outdoor Gear.
+                Perlengkapan Alat Outdoor Original Terbaik.
             </h1>
 
             <p>
@@ -560,7 +1103,11 @@
     </section>
 
 
-    <!-- KATEGORI -->
+    <!-- =================================
+         KATEGORI
+         TIDAK DIUBAH
+    ================================= -->
+
     <section class="section" id="kategori">
 
         <div class="container">
@@ -574,25 +1121,22 @@
             <div class="row g-4">
 
                 <div class="col-md-4">
-                    <a href="{{ route('alat.index') }}"
-                        class="category-card"
+                    <a href="{{ route('alat.index') }}" class="category-card"
                         style="background-image: url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800');">
                         <h4>Camping</h4>
                     </a>
                 </div>
 
                 <div class="col-md-4">
-                    <a href="{{ route('alat.index') }}"
-                        class="category-card"
-                        style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=800');">
+                    <a href="{{ route('alat.index') }}" class="category-card"
+                        style="background-image: url('https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/750x500/photo/2021/12/08/3206626479.jpg');">
                         <h4>Hiking</h4>
                     </a>
                 </div>
 
                 <div class="col-md-4">
-                    <a href="{{ route('alat.index') }}"
-                        class="category-card"
-                        style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800');">
+                    <a href="{{ route('alat.index') }}" class="category-card"
+                        style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=85');">
                         <h4>Adventure</h4>
                     </a>
                 </div>
@@ -604,104 +1148,147 @@
     </section>
 
 
-    <!-- KEUNGGULAN -->
-    <section class="section service-section" id="keunggulan">
+    <!-- =================================
+         CARA MENYEWA
+    ================================= -->
 
-        <div class="container">
-
-            <div class="section-heading">
-                <span>Why OutdoorRent</span>
-                <h2>Make Your Adventure Easier</h2>
-                <p>Kenyamanan dan kemudahan untuk setiap perjalanan outdoor.</p>
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <i class="bi bi-shield-check"></i>
-                        <h5>Quality Equipment</h5>
-                        <p>
-                            Peralatan outdoor diperhatikan kondisinya
-                            untuk mendukung aktivitas petualanganmu.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <i class="bi bi-wallet2"></i>
-                        <h5>Affordable Price</h5>
-                        <p>
-                            Nikmati berbagai pilihan perlengkapan dengan
-                            harga sewa yang terjangkau.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="service-card">
-                        <i class="bi bi-lightning-charge"></i>
-                        <h5>Easy Rental</h5>
-                        <p>
-                            Proses pengajuan penyewaan yang mudah dan
-                            praktis melalui website.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CARA PENYEWAAN -->
     <section class="section" id="cara-penyewaan">
 
         <div class="container">
 
             <div class="section-heading">
-                <span>Rental Process</span>
-                <h2>How to Rent Equipment</h2>
-                <p>Empat langkah mudah untuk memulai penyewaan.</p>
+                <h2>Cara Menyewa Peralatan</h2>
+                <p>
+                    Proses penyewaan dirancang sederhana agar kamu bisa
+                    mempersiapkan petualangan tanpa proses yang rumit.
+                </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4">
 
-                <div class="col-md-3">
-                    <div class="step-card">
-                        <div class="step-number">01</div>
+                <div class="col">
+                    <div class="rental-step">
+
+                        <div class="rental-step-top">
+                            <div class="rental-step-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <span class="rental-step-number">01</span>
+                        </div>
+
                         <h5>Pilih Peralatan</h5>
-                        <p>Pilih perlengkapan outdoor sesuai kebutuhanmu.</p>
+
+                        <p>
+                            Kunjungi katalog dan pilih perlengkapan
+                            outdoor sesuai kebutuhan petualanganmu.
+                            Periksa detail dan harga sebelum melanjutkan.
+                        </p>
+
                     </div>
                 </div>
 
-                <div class="col-md-3">
-                    <div class="step-card">
-                        <div class="step-number">02</div>
-                        <h5>Isi Data Penyewaan</h5>
-                        <p>Masukkan data diri dan tanggal penyewaan.</p>
+                <div class="col">
+                    <div class="rental-step">
+
+                        <div class="rental-step-top">
+                            <div class="rental-step-icon">
+                                <i class="bi bi-clipboard-check"></i>
+                            </div>
+                            <span class="rental-step-number">02</span>
+                        </div>
+
+                        <h5>Isi Formulir</h5>
+
+                        <p>
+                            Lengkapi nama, nomor HP, foto KTP,
+                            jumlah peralatan, serta tanggal mulai
+                            dan pengembalian penyewaan.
+                        </p>
+
                     </div>
                 </div>
 
-                <div class="col-md-3">
-                    <div class="step-card">
-                        <div class="step-number">03</div>
-                        <h5>Konfirmasi</h5>
-                        <p>Tunggu pemeriksaan dan konfirmasi penyewaan.</p>
+                <div class="col">
+                    <div class="rental-step">
+
+                        <div class="rental-step-top">
+                            <div class="rental-step-icon">
+                                <i class="bi bi-hourglass-split"></i>
+                            </div>
+                            <span class="rental-step-number">03</span>
+                        </div>
+
+                        <h5>Konfirmasi Admin</h5>
+
+                        <p>
+                            Admin akan memeriksa pengajuan penyewaan
+                            dan ketersediaan peralatan yang kamu pesan.
+                        </p>
+
                     </div>
                 </div>
 
-                <div class="col-md-3">
-                    <div class="step-card">
-                        <div class="step-number">04</div>
-                        <h5>Mulai Petualangan</h5>
-                        <p>Gunakan peralatan sesuai jadwal penyewaan.</p>
+                <div class="col">
+                    <div class="rental-step">
+
+                        <div class="rental-step-top">
+                            <div class="rental-step-icon">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <span class="rental-step-number">04</span>
+                        </div>
+
+                        <h5>Lakukan Pembayaran</h5>
+
+                        <p>
+                            Setelah disetujui, lakukan pembayaran
+                            melalui metode yang tersedia dan unggah
+                            bukti pembayaran jika diperlukan.
+                        </p>
+
                     </div>
                 </div>
 
+                <div class="col">
+                    <div class="rental-step">
+
+                        <div class="rental-step-top">
+                            <div class="rental-step-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <span class="rental-step-number">05</span>
+                        </div>
+
+                        <h5>Ambil Peralatan</h5>
+
+                        <p>
+                            Setelah pembayaran diverifikasi,
+                            datang ke lokasi OutdoorRent sesuai
+                            jadwal pengambilan.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center">
+
+                <div class="rental-note">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>
+                        Pastikan tanggal pengambilan dan pengembalian
+                        sudah sesuai sebelum mengajukan penyewaan.
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{{ route('alat.index') }}" class="hero-button">
+                    Mulai Menyewa
+                    <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
 
         </div>
@@ -709,41 +1296,105 @@
     </section>
 
 
-    <!-- TENTANG -->
-    <section class="section service-section" id="tentang">
+    <!-- =================================
+         TENTANG KAMI
+    ================================= -->
+
+    <section class="section about-section" id="tentang">
 
         <div class="container">
 
             <div class="row align-items-center g-5">
 
                 <div class="col-lg-6">
-                    <img
-                        src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1000"
-                        alt="Kegiatan camping"
-                        class="img-fluid rounded-4">
+
+                    <div class="about-image-wrapper">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1000"
+                            alt="Kegiatan camping OutdoorRent"
+                            class="about-image">
+
+                        <div class="about-image-label">
+                            <h5>OutdoorRent.</h5>
+                            <p>Teman perjalanan setiap petualangan.</p>
+                        </div>
+
+                    </div>
+
                 </div>
 
                 <div class="col-lg-6">
 
-                    <div class="section-heading text-start mb-3">
-                        <span>About OutdoorRent</span>
-                        <h2>Every Adventure Starts Here</h2>
+                    <div class="about-content">
+
+                        <span class="about-subtitle">
+                            About OutdoorRent
+                        </span>
+
+                        <h2>
+                            Temukan Perlengkapan Terbaik untuk Setiap Petualangan.
+                        </h2>
+
+                        <p>
+                            OutdoorRent merupakan platform penyewaan peralatan
+                            outdoor yang menyediakan berbagai perlengkapan untuk
+                            mendukung kegiatan camping, hiking, dan aktivitas
+                            petualangan alam lainnya.
+                        </p>
+
+                        <p>
+                            Melalui website OutdoorRent, pelanggan dapat melihat
+                            katalog peralatan, mengajukan penyewaan, melakukan
+                            pembayaran, serta memantau status pesanan dengan
+                            lebih mudah.
+                        </p>
+
+                        <div class="about-feature">
+
+                            <div class="about-feature-icon">
+                                <i class="bi bi-backpack"></i>
+                            </div>
+
+                            <div>
+                                <h6>Beragam Peralatan Outdoor</h6>
+                                <span>Pilihan perlengkapan untuk berbagai aktivitas.</span>
+                            </div>
+
+                        </div>
+
+                        <div class="about-feature">
+
+                            <div class="about-feature-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+
+                            <div>
+                                <h6>Penyewaan Online</h6>
+                                <span>Pengajuan penyewaan melalui website dengan mudah.</span>
+                            </div>
+
+                        </div>
+
+                        <div class="about-feature">
+
+                            <div class="about-feature-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+
+                            <div>
+                                <h6>Proses Pembayaran Terpantau</h6>
+                                <span>Pantau status pembayaran dan penyewaan.</span>
+                            </div>
+
+                        </div>
+
+                        <a href="{{ route('alat.index') }}" class="hero-button">
+                            Jelajahi Katalog
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
                     </div>
-
-                    <p class="text-secondary lh-lg">
-                        OutdoorRent merupakan layanan penyewaan peralatan outdoor
-                        yang menyediakan berbagai perlengkapan untuk mendukung
-                        kegiatan camping, hiking, dan aktivitas alam lainnya.
-                    </p>
-
-                    <p class="text-secondary lh-lg">
-                        Kami hadir untuk memudahkan siapa saja mendapatkan
-                        perlengkapan outdoor tanpa harus membeli peralatan sendiri.
-                    </p>
-
-                    <a href="{{ route('alat.index') }}" class="hero-button">
-                        Explore Equipment <i class="bi bi-arrow-right"></i>
-                    </a>
 
                 </div>
 
@@ -754,69 +1405,280 @@
     </section>
 
 
-    <!-- CTA -->
-    <section class="section">
+    <!-- =================================
+         LOKASI OUTDOORRENT
+    ================================= -->
+
+    <section class="section location-section" id="lokasi">
 
         <div class="container">
 
-            <div class="cta-box">
+            <div class="section-heading">
 
-                <h2>Ready for Your Next Adventure?</h2>
+                <h2>Kunjungi Lokasi Kami</h2>
 
                 <p>
-                    Temukan perlengkapan outdoor yang kamu butuhkan
-                    dan persiapkan perjalananmu bersama OutdoorRent.
+                    Temukan area lokasi OutdoorRent dan lihat petunjuk
+                    arah melalui Google Maps.
                 </p>
 
-                <a href="{{ route('alat.index') }}" class="cta-button">
-                    Explore Equipment <i class="bi bi-arrow-right ms-2"></i>
-                </a>
+            </div>
+
+            <div class="location-wrapper">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-4">
+
+                        <div class="location-info">
+
+                            <span class="location-badge">
+                                <i class="bi bi-geo-alt-fill"></i>
+                                Our Location
+                            </span>
+
+                            <h3>
+                                Temukan Kami di Bogor.
+                            </h3>
+
+                            <p class="location-description">
+                                OutdoorRent hadir untuk membantu kebutuhan
+                                penyewaan perlengkapan outdoor.
+                                Silakan lihat area lokasi kami melalui peta.
+                            </p>
+
+                            <div class="location-detail">
+
+                                <i class="bi bi-geo-alt-fill"></i>
+
+                                <div>
+                                    <h6>Area Lokasi</h6>
+
+                                    <p>
+                                        Pakansari, Cibinong,
+                                        Kabupaten Bogor,
+                                        Jawa Barat, Indonesia.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="location-detail">
+
+                                <i class="bi bi-pin-map-fill"></i>
+
+                                <div>
+                                    <h6>Wilayah</h6>
+
+                                    <p>
+                                        Kecamatan Cibinong,
+                                        Kabupaten Bogor.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="location-detail">
+
+                                <i class="bi bi-map-fill"></i>
+
+                                <div>
+                                    <h6>Petunjuk Lokasi</h6>
+
+                                    <p>
+                                        Gunakan Google Maps untuk melihat
+                                        area lokasi dan mendapatkan petunjuk arah.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Pakansari%2C+Cibinong%2C+Kabupaten+Bogor%2C+Jawa+Barat"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="location-button">
+
+                                Buka Google Maps
+                                <i class="bi bi-arrow-up-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-8">
+
+                        <div class="location-map-wrapper">
+
+                            <iframe
+                                class="location-map"
+                                src="https://maps.google.com/maps?q=Pakansari%2C%20Cibinong%2C%20Bogor&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+
+                            <div class="location-map-caption">
+
+                                <i class="bi bi-geo-alt-fill"></i>
+
+                                <div>
+                                    <h6>OutdoorRent</h6>
+                                    <span>Area Pakansari, Cibinong, Bogor</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
+
+            <p class="text-center mt-3 text-secondary" style="font-size: 11px;">
+                * Lokasi pada peta menunjukkan area Pakansari, bukan titik alamat toko yang spesifik.
+            </p>
 
         </div>
 
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- =================================
+         FOOTER / KONTAK
+    ================================= -->
+
     <footer id="kontak">
 
         <div class="container">
 
-            <div class="row g-4">
+            <div class="row g-5">
 
+                <!-- BRAND -->
                 <div class="col-lg-5">
 
-                    <h4>
+                    <a href="{{ route('home') }}" class="footer-brand">
                         <i class="bi bi-mountains"></i>
                         OutdoorRent.
-                    </h4>
+                    </a>
 
-                    <p class="mt-3">
+                    <p class="footer-description">
                         Your trusted partner for outdoor equipment rental.
-                        Temukan perlengkapan terbaik untuk setiap petualangan.
+                        Temukan berbagai perlengkapan untuk camping, hiking,
+                        dan petualangan alam lainnya bersama OutdoorRent.
                     </p>
 
+                    <div class="footer-social">
+
+                        <a href="#kontak" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="#kontak" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                        <a href="#kontak" aria-label="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+
+                    </div>
+
                 </div>
 
-                <div class="col-lg-3">
+                <!-- NAVIGASI -->
+                <div class="col-lg-3 col-md-6">
 
-                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <h6 class="footer-heading">Navigasi</h6>
 
-                    <p><a href="{{ route('home') }}">Beranda</a></p>
-                    <p><a href="{{ route('alat.index') }}">Katalog</a></p>
-                    <p><a href="#keunggulan">Keunggulan</a></p>
-                    <p><a href="#cara-penyewaan">Cara Penyewaan</a></p>
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{{ route('home') }}">
+                                <i class="bi bi-chevron-right"></i>
+                                Beranda
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('alat.index') }}">
+                                <i class="bi bi-chevron-right"></i>
+                                Katalog
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#tentang">
+                                <i class="bi bi-chevron-right"></i>
+                                Tentang Kami
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#cara-penyewaan">
+                                <i class="bi bi-chevron-right"></i>
+                                Cara Menyewa
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#lokasi">
+                                <i class="bi bi-chevron-right"></i>
+                                Lokasi
+                            </a>
+                        </li>
+
+                    </ul>
 
                 </div>
 
-                <div class="col-lg-4">
+                <!-- KONTAK -->
+                <div class="col-lg-4 col-md-6">
 
-                    <h6 class="fw-bold mb-3">Informasi</h6>
+                    <h6 class="footer-heading">Informasi Kontak</h6>
 
-                    <p><i class="bi bi-compass me-2"></i> Outdoor Equipment Rental</p>
-                    <p><i class="bi bi-globe me-2"></i> OutdoorRent</p>
+                    <div class="footer-contact-item">
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <p>
+                            <strong class="text-white">Lokasi</strong><br>
+                            Pakansari, Cibinong,<br>
+                            Kabupaten Bogor, Jawa Barat.
+                        </p>
+
+                    </div>
+
+                    <div class="footer-contact-item">
+
+                        <i class="bi bi-map-fill"></i>
+
+                        <p>
+                            <strong class="text-white">Petunjuk Arah</strong><br>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Pakansari+Cibinong+Bogor"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Lihat area lokasi melalui Google Maps
+                            </a>
+                        </p>
+
+                    </div>
+
+                    <div class="footer-contact-item">
+
+                        <i class="bi bi-compass-fill"></i>
+
+                        <p>
+                            <strong class="text-white">Layanan</strong><br>
+                            Penyewaan Peralatan Outdoor
+                        </p>
+
+                    </div>
 
                 </div>
 

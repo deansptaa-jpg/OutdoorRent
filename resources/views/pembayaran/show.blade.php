@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,10 @@
     <title>Pembayaran | OutdoorRent</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     @php
         $penyewaan = $pembayaran->penyewaan;
@@ -48,8 +50,6 @@
         h1, h2, h3, h4, h5 {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-
-        /* NAVBAR */
 
         .navbar {
             background: white;
@@ -91,8 +91,6 @@
             color: var(--green);
         }
 
-        /* MAIN */
-
         .main-container {
             max-width: 1120px;
             margin: auto;
@@ -126,8 +124,6 @@
             color: var(--green);
             font-weight: 700;
         }
-
-        /* LAYOUT */
 
         .payment-layout {
             display: grid;
@@ -174,8 +170,6 @@
             font-size: 12px;
             margin: 4px 0 0;
         }
-
-        /* ORDER */
 
         .order-number {
             display: flex;
@@ -274,8 +268,6 @@
             margin: 0;
         }
 
-        /* PAYMENT METHOD */
-
         .payment-method {
             display: flex;
             align-items: center;
@@ -330,7 +322,56 @@
             margin-top: 3px;
         }
 
-        /* UPLOAD */
+        .qris-container {
+            margin-top: 20px;
+            padding: 23px 15px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #f8faf7;
+            text-align: center;
+        }
+
+        .qris-logo {
+            display: inline-block;
+            padding: 7px 18px;
+            background: #fff;
+            border: 1px solid #e5e9e3;
+            border-radius: 7px;
+            color: #234b35;
+            font-weight: 800;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .qris-code {
+            display: inline-flex;
+            padding: 12px;
+            background: white;
+            border: 1px solid #e4e9e2;
+            border-radius: 10px;
+            justify-content: center;
+            min-width: 214px;
+            min-height: 214px;
+        }
+
+        .qris-code img {
+            display: block;
+            max-width: 190px;
+            max-height: 190px;
+        }
+
+        .qris-total {
+            color: var(--green);
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 13px;
+        }
+
+        .qris-note {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
 
         .upload-container {
             margin-top: 20px;
@@ -371,13 +412,11 @@
             background: #f3f7f1;
             color: #536a55;
             border-radius: 10px;
-            padding: 14px;
+            padding: 17px;
             font-size: 12px;
-            line-height: 1.7;
+            line-height: 1.8;
             margin-top: 20px;
         }
-
-        /* BUTTON */
 
         .btn-payment {
             width: 100%;
@@ -403,8 +442,6 @@
             font-size: 11px;
             margin-top: 13px;
         }
-
-        /* STATUS */
 
         .status-content {
             text-align: center;
@@ -461,7 +498,11 @@
             font-size: 12px;
         }
 
-        /* FOOTER */
+        .alert {
+            font-size: 13px;
+            border: none;
+            border-radius: 10px;
+        }
 
         footer {
             background: white;
@@ -518,7 +559,6 @@
 </nav>
 
 
-{{-- HALAMAN PEMBAYARAN --}}
 <main class="main-container">
 
     <div class="breadcrumb-text">
@@ -529,6 +569,21 @@
         <h1>Selesaikan Pembayaran</h1>
         <p>Periksa pesanan dan pilih metode pembayaran untuk melanjutkan penyewaan.</p>
     </div>
+
+
+    @if(session('success'))
+        <div class="alert alert-success mb-4">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger mb-4">
+            <i class="bi bi-exclamation-circle-fill me-2"></i>
+            {{ session('error') }}
+        </div>
+    @endif
 
 
     <div class="payment-layout">
@@ -547,12 +602,10 @@
                 </div>
             </div>
 
-
             <div class="order-number">
                 <span>Nomor Pesanan</span>
                 <strong>#{{ $penyewaan->id }}</strong>
             </div>
-
 
             <div class="product-info">
                 <div class="product-image">
@@ -564,7 +617,6 @@
                     <p>Produk penyewaan OutdoorRent</p>
                 </div>
             </div>
-
 
             <div class="detail-list">
 
@@ -593,8 +645,12 @@
                     <strong>{{ $lamaSewa }} Hari</strong>
                 </div>
 
-            </div>
+                <div class="detail-item">
+                    <span>Jumlah Alat</span>
+                    <strong>{{ $penyewaan->jumlah }} Unit</strong>
+                </div>
 
+            </div>
 
             <div class="total-container">
                 <span>Total yang harus dibayar</span>
@@ -607,7 +663,7 @@
         </div>
 
 
-        {{-- FORM PEMBAYARAN --}}
+        {{-- PEMBAYARAN --}}
         <div class="content-card">
 
             <div class="section-title">
@@ -631,10 +687,10 @@
 
                     @csrf
 
-                    @if ($errors->any())
-                        <div class="alert alert-danger small">
+                    @if($errors->any())
+                        <div class="alert alert-danger">
                             <ul class="mb-0 ps-3">
-                                @foreach ($errors->all() as $error)
+                                @foreach($errors->all() as $error)
                                     <li>{{ $error }}</li>
                                 @endforeach
                             </ul>
@@ -642,26 +698,28 @@
                     @endif
 
 
+                    {{-- PILIHAN QRIS --}}
                     <label class="payment-method">
 
                         <input type="radio"
                                name="metode_pembayaran"
-                               value="transfer_bank"
+                               value="qris"
                                checked
                                required>
 
                         <div class="method-icon">
-                            <i class="bi bi-bank"></i>
+                            <i class="bi bi-qr-code"></i>
                         </div>
 
                         <div class="method-description">
-                            <strong>Transfer Bank</strong>
-                            <small>Transfer melalui rekening bank</small>
+                            <strong>QRIS</strong>
+                            <small>Simulasi pembayaran menggunakan QR Code</small>
                         </div>
 
                     </label>
 
 
+                    {{-- PILIHAN TUNAI --}}
                     <label class="payment-method">
 
                         <input type="radio"
@@ -675,33 +733,83 @@
 
                         <div class="method-description">
                             <strong>Pembayaran Tunai</strong>
-                            <small>Bayar langsung kepada petugas</small>
+                            <small>Bayar langsung kepada petugas OutdoorRent</small>
                         </div>
 
                     </label>
 
 
-                    {{-- UPLOAD BUKTI --}}
-                    <div class="upload-container" id="transferSection">
+                    {{-- QRIS --}}
+                    <div id="qrisSection">
 
-                        <label for="bukti_pembayaran">
-                            Bukti Transfer
-                        </label>
+                        <div class="qris-container">
 
-                        <div class="upload-box">
+                            <div class="qris-logo">
+                                <i class="bi bi-qr-code me-1"></i>
+                                QRIS
+                            </div>
 
-                            <i class="bi bi-cloud-arrow-up"></i>
+                            <h5 class="fw-bold mb-1">OutdoorRent</h5>
 
-                            <p>
-                                Pilih foto atau screenshot bukti pembayaran.
+                            <p class="text-muted small mb-3">
+                                QRIS Simulasi Pembayaran
                             </p>
 
-                            <input type="file"
-                                   name="bukti_pembayaran"
-                                   id="bukti_pembayaran"
-                                   class="form-control"
-                                   accept="image/*"
-                                   required>
+                            <div class="qris-code">
+                                <div id="qrisCode"></div>
+                            </div>
+
+                            <div class="qris-total">
+                                Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
+                            </div>
+
+                            <p class="qris-note mt-2 mb-0">
+                                QR Code ini hanya untuk keperluan simulasi proyek UAS.
+                                Tidak dapat digunakan untuk transaksi uang sungguhan.
+                            </p>
+
+                        </div>
+
+
+                        <div class="alert alert-info mt-3">
+                            <strong>Petunjuk Pembayaran</strong>
+
+                            <ol class="mb-0 mt-2 ps-3">
+                                <li>Tampilkan QR Code simulasi.</li>
+                                <li>Ikuti proses simulasi pembayaran.</li>
+                                <li>Siapkan screenshot bukti simulasi.</li>
+                                <li>Unggah bukti pembayaran pada formulir di bawah.</li>
+                                <li>Kirim konfirmasi dan tunggu verifikasi admin.</li>
+                            </ol>
+                        </div>
+
+
+                        {{-- UPLOAD BUKTI QRIS --}}
+                        <div class="upload-container">
+
+                            <label for="bukti_pembayaran">
+                                Bukti Pembayaran QRIS
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="upload-box">
+
+                                <i class="bi bi-cloud-arrow-up"></i>
+
+                                <p>
+                                    Upload screenshot bukti pembayaran.
+                                    Format JPG, JPEG, atau PNG. Maksimal 2 MB.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    name="bukti_pembayaran"
+                                    id="bukti_pembayaran"
+                                    class="form-control @error('bukti_pembayaran') is-invalid @enderror"
+                                    accept=".jpg,.jpeg,.png"
+                                >
+
+                            </div>
 
                         </div>
 
@@ -709,18 +817,45 @@
 
 
                     {{-- TUNAI --}}
-                    <div class="cash-information" id="cashSection" style="display: none;">
-                        <i class="bi bi-info-circle me-1"></i>
+                    <div id="cashSection" class="cash-information" style="display:none;">
 
-                        Pembayaran tunai dilakukan secara langsung kepada petugas OutdoorRent sesuai kesepakatan penyewaan.
+                        <h6 class="fw-bold mb-2">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Informasi Pembayaran Tunai
+                        </h6>
+
+                        Pembayaran tunai dilakukan secara langsung kepada petugas OutdoorRent.
+
+                        <hr>
+
+                        <strong>Lokasi Pembayaran:</strong>
+
+                        <p class="mb-2">
+                            Pakansari, Kecamatan Cibinong,
+                            Kabupaten Bogor, Jawa Barat.
+                        </p>
+
+                        <strong>Total Pembayaran:</strong>
+
+                        <h5 class="fw-bold mt-1 mb-0">
+                            Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}
+                        </h5>
+
+                        <hr>
+
+                        <small>
+                            Setelah mengirim konfirmasi, silakan datang ke lokasi
+                            dan lakukan pembayaran kepada petugas. Admin akan
+                            memverifikasi pembayaran setelah menerima uang.
+                        </small>
+
                     </div>
 
 
                     <button type="submit" class="btn btn-payment">
-                        Konfirmasi Pembayaran
+                        Kirim Konfirmasi Pembayaran
                         <i class="bi bi-arrow-right ms-1"></i>
                     </button>
-
 
                     <div class="security-note">
                         <i class="bi bi-shield-check me-1"></i>
@@ -742,9 +877,30 @@
                     <h4>Menunggu Verifikasi</h4>
 
                     <p>
-                        Bukti pembayaran Anda sudah diterima.
+                        Konfirmasi pembayaran Anda sudah diterima.
                         Admin OutdoorRent sedang memeriksa pembayaran tersebut.
                     </p>
+
+                    <div class="mt-4 p-3 rounded-3 text-start"
+                         style="background:#f8faf7;">
+
+                        <small class="text-muted">Metode Pembayaran</small>
+
+                        <div class="fw-bold mt-1">
+                            {{ $pembayaran->metode_pembayaran == 'qris' ? 'QRIS' : 'Tunai' }}
+                        </div>
+
+                        @if($pembayaran->metode_pembayaran == 'qris')
+                            <small class="text-muted d-block mt-2">
+                                Bukti pembayaran telah dikirim untuk diperiksa admin.
+                            </small>
+                        @else
+                            <small class="text-muted d-block mt-2">
+                                Silakan lakukan pembayaran langsung kepada petugas OutdoorRent.
+                            </small>
+                        @endif
+
+                    </div>
 
                 </div>
 
@@ -761,7 +917,7 @@
                     <h4>Pembayaran Berhasil</h4>
 
                     <p>
-                        Pembayaran Anda telah dikonfirmasi.
+                        Pembayaran Anda telah dikonfirmasi oleh admin.
                         Terima kasih telah menggunakan layanan OutdoorRent.
                     </p>
 
@@ -785,12 +941,15 @@
                     </p>
 
                     @if($pembayaran->catatan_admin)
+
                         <div class="rejection-note">
                             <strong>Catatan Admin</strong>
+
                             <p class="mb-0 mt-2">
                                 {{ $pembayaran->catatan_admin }}
                             </p>
                         </div>
+
                     @endif
 
                 </div>
@@ -809,53 +968,74 @@
 </footer>
 
 
-{{-- SCRIPT METODE PEMBAYARAN --}}
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
+{{-- LIBRARY QR CODE --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-        const methods = document.querySelectorAll(
-            'input[name="metode_pembayaran"]'
+
+{{-- SCRIPT PEMBAYARAN --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const methods = document.querySelectorAll(
+        'input[name="metode_pembayaran"]'
+    );
+
+    const qrisSection = document.getElementById('qrisSection');
+    const cashSection = document.getElementById('cashSection');
+
+    const proofInput = document.getElementById('bukti_pembayaran');
+
+    function updatePayment() {
+
+        const selected = document.querySelector(
+            'input[name="metode_pembayaran"]:checked'
         );
 
-        const transferSection = document.getElementById('transferSection');
-        const cashSection = document.getElementById('cashSection');
-        const proofInput = document.getElementById('bukti_pembayaran');
+        if (!selected) return;
 
+        if (selected.value === 'qris') {
 
-        function updatePayment() {
+            qrisSection.style.display = 'block';
+            cashSection.style.display = 'none';
 
-            const selected = document.querySelector(
-                'input[name="metode_pembayaran"]:checked'
-            );
+            proofInput.required = true;
 
-            if (!selected) return;
+        } else {
 
-            if (selected.value === 'transfer_bank') {
+            qrisSection.style.display = 'none';
+            cashSection.style.display = 'block';
 
-                transferSection.style.display = 'block';
-                cashSection.style.display = 'none';
+            proofInput.required = false;
+            proofInput.value = '';
 
-                proofInput.required = true;
-
-            } else {
-
-                transferSection.style.display = 'none';
-                cashSection.style.display = 'block';
-
-                proofInput.required = false;
-                proofInput.value = '';
-
-            }
         }
+    }
+
+    methods.forEach(function (method) {
+        method.addEventListener('change', updatePayment);
+    });
+
+    updatePayment();
 
 
-        methods.forEach(function (method) {
-            method.addEventListener('change', updatePayment);
+    // MEMBUAT QR CODE SIMULASI
+    const qrisCode = document.getElementById('qrisCode');
+
+    if (qrisCode) {
+
+        const orderId = {{ (int) $penyewaan->id }};
+        const amount = {{ (int) $pembayaran->jumlah_bayar }};
+
+        new QRCode(qrisCode, {
+            text: 'SIMULASI-OUTDOORRENT-' + orderId + '-' + amount,
+            width: 190,
+            height: 190,
+            correctLevel: QRCode.CorrectLevel.H
         });
 
-        updatePayment();
+    }
 
-    });
+});
 </script>
 
 </body>

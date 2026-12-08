@@ -26,6 +26,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'DM Sans', sans-serif;
             background: var(--light);
@@ -43,7 +47,7 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 30px 0;
+            padding: 25px 0;
             z-index: 100;
         }
 
@@ -52,6 +56,7 @@
             font-size: 23px;
             font-weight: 800;
             letter-spacing: -1px;
+            white-space: nowrap;
         }
 
         .brand i {
@@ -66,8 +71,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            padding: 8px;
+            gap: 3px;
+            padding: 7px;
             border: 1px solid rgba(255, 255, 255, .35);
             border-radius: 50px;
             background: rgba(255, 255, 255, .12);
@@ -76,11 +81,12 @@
 
         .nav-pill a {
             color: white;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
-            padding: 10px 15px;
+            padding: 10px 13px;
             border-radius: 30px;
             transition: .3s;
+            white-space: nowrap;
         }
 
         .nav-pill a:hover {
@@ -120,17 +126,20 @@
 
         .catalog-header {
             position: relative;
-            min-height: 350px;
+            min-height: 390px;
             display: flex;
             align-items: center;
-            padding: 145px 0 65px;
+            padding: 155px 0 65px;
 
             background:
-                linear-gradient(90deg, rgba(23, 37, 28, .95), rgba(35, 75, 53, .75)),
-                url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1800&q=85');
+                linear-gradient(90deg,
+                    rgba(23, 37, 28, .90),
+                    rgba(35, 75, 53, .58)),
+                url('https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/750x500/photo/2021/12/08/3206626479.jpg');
 
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
         }
 
         .header-content {
@@ -157,10 +166,11 @@
             font-weight: 800;
             letter-spacing: -1.5px;
             margin-bottom: 13px;
+            line-height: 1.15;
         }
 
         .header-content p {
-            color: rgba(255, 255, 255, .75);
+            color: rgba(255, 255, 255, .78);
             font-size: 14px;
             line-height: 1.8;
             max-width: 530px;
@@ -194,6 +204,24 @@
             color: var(--primary);
             font-size: 12px;
             font-weight: 700;
+        }
+
+        .btn-check-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-check-status:hover {
+            background: var(--primary);
+            color: white;
         }
 
         /* ================= SEARCH ================= */
@@ -298,42 +326,27 @@
             box-shadow: 0 9px 22px rgba(35, 75, 53, .08);
         }
 
-        /* GAMBAR PRODUK */
-
         .product-image {
-    height: 200px;
-    position: relative;
-    overflow: hidden;
-    background: #f3f5f1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: #f3f5f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.product-image img {
-    width: 200px;
-    height: 200px;
-    object-fit: contain;
-    object-position: center;
-    transition: .4s ease;
-}
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: .4s ease;
+        }
 
-.product-card:hover .product-image img {
-    transform: scale(1.08);
-}
-
-@media (max-width: 576px) {
-    .product-image {
-        height: 170px;
-    }
-
-    .product-image img {
-        width: 170px;
-        height: 170px;
-    }
-}
-
-        /* LABEL KATEGORI */
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
 
         .product-category {
             position: absolute;
@@ -346,8 +359,6 @@
             font-size: 9px;
             font-weight: 700;
         }
-
-        /* KONTEN PRODUK */
 
         .product-content {
             padding: 13px;
@@ -367,7 +378,7 @@
             margin-bottom: 10px;
         }
 
-        /* HARGA DAN STOK */
+        /* ================= HARGA DAN STOK ================= */
 
         .product-info {
             display: flex;
@@ -406,7 +417,11 @@
             margin-top: 4px;
         }
 
-        /* TOMBOL SEWA */
+        .product-stock .stock-empty {
+            color: #c34c4c;
+        }
+
+        /* ================= TOMBOL SEWA ================= */
 
         .btn-rent {
             width: 100%;
@@ -427,6 +442,11 @@
         .btn-rent:hover {
             background: #315e43;
             color: white;
+        }
+
+        .btn-disabled {
+            background: #a7afa8;
+            cursor: not-allowed;
         }
 
         /* ================= EMPTY STATE ================= */
@@ -546,6 +566,17 @@
 
         /* ================= RESPONSIVE ================= */
 
+        @media (max-width: 1199px) {
+            .nav-pill a {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+        }
+
         @media (max-width: 991px) {
             .hero-navbar {
                 padding: 20px 0;
@@ -562,18 +593,23 @@
             }
 
             .catalog-header {
-                padding-top: 190px;
+                padding-top: 200px;
             }
         }
 
         @media (max-width: 576px) {
             .catalog-header {
                 min-height: 390px;
-                padding: 180px 0 45px;
+                padding: 190px 0 45px;
+                background-position: center;
             }
 
             .header-content h1 {
                 font-size: 34px;
+            }
+
+            .header-content p {
+                font-size: 12px;
             }
 
             .catalog-section {
@@ -581,7 +617,7 @@
             }
 
             .product-image {
-                height: 135px;
+                height: 150px;
                 padding: 8px;
             }
 
@@ -606,13 +642,22 @@
                 font-size: 9px;
                 padding: 8px;
             }
+
+            .section-title h2 {
+                font-size: 23px;
+            }
+
+            .btn-check-status {
+                font-size: 10px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- ================= NAVBAR ================= -->
+
     <header class="hero-navbar">
         <div class="container">
             <div class="row align-items-center">
@@ -628,14 +673,16 @@
                     <nav class="nav-pill">
                         <a href="{{ route('home') }}">Beranda</a>
                         <a href="{{ route('alat.index') }}" class="active">Katalog</a>
-                        <a href="{{ route('home') }}#keunggulan">Service</a>
+                        <a href="{{ route('home') }}#tentang">Tentang Kami</a>
                         <a href="{{ route('home') }}#cara-penyewaan">Cara Sewa</a>
+                        <a href="{{ route('home') }}#lokasi">Lokasi</a>
                         <a href="{{ route('home') }}#kontak">Contact</a>
                     </nav>
                 </div>
 
                 <div class="col-lg-3 d-flex justify-content-end">
                     <div class="nav-actions">
+
                         <a href="#searchProduct" class="nav-icon" title="Cari peralatan">
                             <i class="bi bi-search"></i>
                         </a>
@@ -643,6 +690,7 @@
                         <a href="#daftar-alat" class="nav-icon" title="Lihat peralatan">
                             <i class="bi bi-bag"></i>
                         </a>
+
                     </div>
                 </div>
 
@@ -651,7 +699,8 @@
     </header>
 
 
-    <!-- HEADER KATALOG -->
+    <!-- ================= HEADER KATALOG ================= -->
+
     <section class="catalog-header">
 
         <div class="container">
@@ -675,7 +724,8 @@
     </section>
 
 
-    <!-- DAFTAR KATALOG -->
+    <!-- ================= DAFTAR KATALOG ================= -->
+
     <section class="catalog-section" id="daftar-alat">
 
         <div class="container">
@@ -687,15 +737,25 @@
                     <p>Temukan perlengkapan yang sesuai dengan kebutuhanmu.</p>
                 </div>
 
-                <div class="product-count">
-                    <i class="bi bi-box-seam"></i>
-                    <span>{{ $alats->count() }} Produk</span>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+
+                    <div class="product-count">
+                        <i class="bi bi-box-seam"></i>
+                        <span>{{ $alats->count() }} Produk</span>
+                    </div>
+
+                    <a href="{{ route('penyewaan.cek-status') }}" class="btn-check-status">
+                        <i class="bi bi-clipboard-check"></i>
+                        Cek Status Pesanan
+                    </a>
+
                 </div>
 
             </div>
 
 
-            <!-- SEARCH BAR -->
+            <!-- ================= SEARCH BAR ================= -->
+
             <div class="search-panel">
 
                 <div class="search-heading">
@@ -710,17 +770,19 @@
 
                             <i class="bi bi-search search-icon"></i>
 
-                            <input
-                                type="text"
+                            <input type="text"
                                 id="searchProduct"
                                 class="search-input"
                                 placeholder="Contoh: Tenda Camping, Carrier, Sleeping Bag..."
-                                autocomplete="off"
-                            >
+                                autocomplete="off">
 
-                            <button type="button" class="clear-search" id="clearSearch"
+                            <button type="button"
+                                class="clear-search"
+                                id="clearSearch"
                                 aria-label="Hapus pencarian">
+
                                 <i class="bi bi-x-circle-fill"></i>
+
                             </button>
 
                         </div>
@@ -734,9 +796,11 @@
                             <option value="">Semua Kategori</option>
 
                             @foreach ($alats->pluck('kategori')->filter()->unique() as $kategori)
+
                                 <option value="{{ strtolower($kategori) }}">
                                     {{ $kategori }}
                                 </option>
+
                             @endforeach
 
                         </select>
@@ -753,7 +817,8 @@
             </div>
 
 
-            <!-- PRODUK -->
+            <!-- ================= PRODUK ================= -->
+
             <div class="row g-4" id="productList">
 
                 @forelse ($alats as $alat)
@@ -788,14 +853,18 @@
                             <div class="product-image">
 
                                 @if ($alat->gambar)
+
                                     <img
                                         src="{{ asset('gambar_alat/' . $alat->gambar) }}"
                                         alt="{{ $alat->nama_alat }}"
                                         onerror="this.onerror=null; this.src='{{ $gambarDefault }}';">
+
                                 @else
+
                                     <img
                                         src="{{ $gambarDefault }}"
                                         alt="{{ $alat->nama_alat }}">
+
                                 @endif
 
                                 <span class="product-category">
@@ -817,20 +886,27 @@
                                 <div class="product-info">
 
                                     <div class="product-price">
+
                                         <small>Harga sewa / hari</small>
 
                                         <strong>
                                             Rp{{ number_format($alat->harga_sewa, 0, ',', '.') }}
                                         </strong>
+
                                     </div>
 
                                     <div class="product-stock">
+
                                         Stok tersedia
 
                                         @if ($alat->stok > 0)
+
                                             <strong>{{ $alat->stok }} Unit</strong>
+
                                         @else
+
                                             <strong class="stock-empty">Habis</strong>
+
                                         @endif
 
                                     </div>
@@ -839,17 +915,20 @@
 
                                 @if ($alat->stok > 0)
 
-                                    <a href="{{ route('penyewaan.create', $alat->id) }}"
-                                        class="btn-rent">
+                                    <a href="{{ route('penyewaan.create', $alat->id) }}" class="btn-rent">
+
                                         <i class="bi bi-bag-plus"></i>
                                         Sewa Sekarang
+
                                     </a>
 
                                 @else
 
                                     <button class="btn-rent btn-disabled" disabled>
+
                                         <i class="bi bi-x-circle"></i>
                                         Stok Tidak Tersedia
+
                                     </button>
 
                                 @endif
@@ -865,9 +944,13 @@
                     <div class="col-12">
 
                         <div class="empty-state">
+
                             <i class="bi bi-box-seam"></i>
+
                             <h5>Belum Ada Peralatan</h5>
+
                             <p>Belum ada produk yang tersedia di katalog saat ini.</p>
+
                         </div>
 
                     </div>
@@ -877,7 +960,8 @@
             </div>
 
 
-            <!-- HASIL PENCARIAN KOSONG -->
+            <!-- ================= HASIL PENCARIAN KOSONG ================= -->
+
             <div class="empty-state mt-4 d-none" id="noSearchResult">
 
                 <i class="bi bi-search"></i>
@@ -889,10 +973,14 @@
                     Coba gunakan kata kunci lainnya.
                 </p>
 
-                <button type="button" class="btn-rent mx-auto mt-3"
-                    id="resetSearch" style="max-width: 180px;">
+                <button type="button"
+                    class="btn-rent mx-auto mt-3"
+                    id="resetSearch"
+                    style="max-width: 180px;">
+
                     <i class="bi bi-arrow-counterclockwise"></i>
                     Reset Pencarian
+
                 </button>
 
             </div>
@@ -901,123 +989,8 @@
 
     </section>
 
+    <!-- ================= JAVASCRIPT PENCARIAN ================= -->
 
-    <!-- KEUNGGULAN -->
-    <section class="info-section">
-
-        <div class="container">
-
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-shield-check"></i>
-                        </div>
-
-                        <div>
-                            <h6>Peralatan Terawat</h6>
-                            <p>Perlengkapan diperhatikan kondisinya agar nyaman digunakan.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-wallet2"></i>
-                        </div>
-
-                        <div>
-                            <h6>Harga Terjangkau</h6>
-                            <p>Pilih perlengkapan sesuai kebutuhan dan anggaranmu.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="info-card">
-
-                        <div class="info-icon">
-                            <i class="bi bi-lightning-charge"></i>
-                        </div>
-
-                        <div>
-                            <h6>Proses Mudah</h6>
-                            <p>Temukan barang dan lanjutkan proses penyewaan dengan mudah.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer id="kontak">
-
-        <div class="container">
-
-            <div class="row g-4">
-
-                <div class="col-lg-6">
-
-                    <div class="footer-brand">
-                        <i class="bi bi-mountains"></i>
-                        OutdoorRent<span>.</span>
-                    </div>
-
-                    <p class="footer-description">
-                        OutdoorRent menyediakan berbagai pilihan perlengkapan
-                        outdoor untuk mendukung aktivitas petualanganmu.
-                    </p>
-
-                </div>
-
-                <div class="col-lg-3 col-6">
-
-                    <h6 class="footer-title">Navigasi</h6>
-
-                    <div class="footer-links">
-                        <a href="{{ route('home') }}">Beranda</a>
-                        <a href="{{ route('alat.index') }}">Katalog</a>
-                        <a href="{{ route('home') }}#keunggulan">Service</a>
-                        <a href="{{ route('home') }}#cara-penyewaan">Cara Sewa</a>
-                    </div>
-
-                </div>
-
-                <div class="col-lg-3 col-6">
-
-                    <h6 class="footer-title">Katalog</h6>
-
-                    <div class="footer-links">
-                        <a href="#searchProduct">Cari Peralatan</a>
-                        <a href="#daftar-alat">Daftar Produk</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="footer-bottom text-center">
-                © {{ date('Y') }} OutdoorRent. All Rights Reserved.
-            </div>
-
-        </div>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT PENCARIAN -->
     <script>
         const searchInput = document.getElementById('searchProduct');
         const categoryFilter = document.getElementById('filterCategory');
@@ -1050,44 +1023,63 @@
                     category === '' || productCategory === category;
 
                 if (matchKeyword && matchCategory) {
+
                     product.classList.remove('d-none');
                     visibleCount++;
+
                 } else {
+
                     product.classList.add('d-none');
+
                 }
 
             });
 
             if (products.length > 0 && visibleCount === 0) {
+
                 noResult.classList.remove('d-none');
+
             } else {
+
                 noResult.classList.add('d-none');
+
             }
 
             if (keyword !== '' || category !== '') {
+
                 searchStatus.innerHTML =
                     '<i class="bi bi-check-circle me-1"></i> ' +
                     visibleCount + ' barang ditemukan.';
+
             } else {
+
                 searchStatus.innerHTML =
                     '<i class="bi bi-info-circle me-1"></i> ' +
                     'Ketik nama peralatan untuk menemukan barang yang ingin disewa.';
+
             }
 
             clearSearch.classList.toggle('show', keyword !== '');
+
         }
 
         function resetFilters() {
+
             searchInput.value = '';
             categoryFilter.value = '';
+
             filterProducts();
+
             searchInput.focus();
+
         }
 
         searchInput.addEventListener('input', filterProducts);
+
         categoryFilter.addEventListener('change', filterProducts);
 
         clearSearch.addEventListener('click', resetFilters);
+
         resetSearch.addEventListener('click', resetFilters);
     </script>
 
