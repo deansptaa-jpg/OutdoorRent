@@ -9,7 +9,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -17,7 +18,10 @@
     <style>
         :root {
             --primary: #234b35;
+            --primary-dark: #173b29;
+            --green: #4f8060;
             --background: #f5f7f4;
+            --surface: #ffffff;
             --text: #26352b;
             --muted: #89938b;
             --border: #e8ece7;
@@ -35,14 +39,14 @@
         }
 
         /* SIDEBAR */
+
         .sidebar {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0 auto 0 0;
             width: 250px;
             height: 100vh;
-            background: var(--primary);
-            padding: 30px 20px;
+            background: var(--primary-dark);
+            padding: 28px 19px;
             display: flex;
             flex-direction: column;
             z-index: 1000;
@@ -56,26 +60,37 @@
             margin-bottom: 48px;
             color: white;
             text-decoration: none;
-            font-size: 22px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, .12);
+            color: #b9d8bd;
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
             font-weight: 800;
-            letter-spacing: -1px;
+            letter-spacing: -.7px;
         }
 
-        .brand i {
-            font-size: 27px;
-        }
-
-        .brand span {
-            color: #b9d0b7;
+        .brand-name span {
+            color: #a6d2ad;
         }
 
         .menu-label {
             padding: 0 12px;
             margin-bottom: 13px;
-            color: rgba(255, 255, 255, .45);
+            color: rgba(255, 255, 255, .43);
             font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
         }
 
         .sidebar-menu {
@@ -90,11 +105,11 @@
             gap: 13px;
             padding: 12px 14px;
             border-radius: 8px;
-            color: rgba(255, 255, 255, .72);
+            color: rgba(255, 255, 255, .7);
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
-            transition: .2s ease;
+            transition: .2s;
         }
 
         .sidebar-menu a i {
@@ -109,192 +124,356 @@
 
         .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid rgba(255, 255, 255, .14);
-            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, .13);
+            padding-top: 17px;
         }
 
-        .sidebar-bottom form {
-            width: 100%;
+        .admin-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 7px 17px;
+        }
+
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+            font-size: 16px;
+        }
+
+        .admin-info strong {
+            display: block;
+            color: white;
+            font-size: 12px;
+        }
+
+        .admin-info span {
+            color: #b5c9b9;
+            font-size: 10px;
         }
 
         .logout-btn {
+            width: 100%;
             display: flex;
             align-items: center;
-            gap: 12px;
-            width: 100%;
-            border: none;
-            background: transparent;
-            color: rgba(255, 255, 255, .75);
-            padding: 11px 14px;
-            font-size: 13px;
+            gap: 11px;
+            padding: 11px 13px;
+            border: 0;
+            border-radius: 7px;
+            background: rgba(255, 255, 255, .08);
+            color: rgba(255, 255, 255, .8);
+            font-size: 12px;
             font-weight: 600;
-            text-align: left;
-            border-radius: 8px;
             transition: .2s;
         }
 
         .logout-btn:hover {
-            background: rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .16);
             color: white;
         }
 
-        /* MAIN CONTENT */
+        /* MAIN */
+
         .main-content {
             margin-left: 250px;
-            padding: 35px 40px;
             min-height: 100vh;
         }
 
         .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            height: 68px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 25px;
+            padding: 0 35px;
+            background: white;
             border-bottom: 1px solid var(--border);
-            margin-bottom: 32px;
         }
 
-        .page-heading h1 {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: -.7px;
-            margin: 0 0 5px;
-        }
-
-        .page-heading p {
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             margin: 0;
+            font-size: 12px;
             color: var(--muted);
-            font-size: 13px;
         }
 
-        .admin-profile {
-            display: flex;
-            align-items: center;
-            gap: 11px;
+        .breadcrumb strong {
+            color: var(--text);
         }
 
-        .profile-icon {
-            width: 39px;
-            height: 39px;
-            border-radius: 50%;
-            background: #e4ede3;
-            color: var(--primary);
+        .profile {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 18px;
+            gap: 10px;
+        }
+
+        .profile-info {
+            text-align: right;
         }
 
         .profile-info strong {
             display: block;
             font-size: 12px;
-            font-weight: 700;
         }
 
         .profile-info span {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 10px;
+        }
+
+        .profile-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f0e8;
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        .content {
+            padding: 32px 35px;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            margin: 0 0 7px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .header-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e4eee5;
+            color: var(--primary);
+            font-size: 24px;
         }
 
         /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
         .summary-card {
+            position: relative;
+            padding: 19px;
             background: white;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px 22px;
-            margin-bottom: 24px;
+            border-radius: 11px;
+            overflow: hidden;
+        }
+
+        .summary-card::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: var(--green);
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
         .summary-label {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
         }
 
-        .summary-number {
-            font-size: 25px;
-            font-weight: 800;
-            color: var(--primary);
-            margin-top: 5px;
-        }
-
         .summary-icon {
-            width: 43px;
-            height: 43px;
-            border-radius: 10px;
-            background: #edf3ec;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #edf3ed;
             color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
+            font-size: 16px;
         }
 
-        /* TABLE CARD */
-        .table-card {
+        .summary-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .summary-caption {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* ALERT */
+
+        .alert {
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        /* TRANSACTION PANEL */
+
+        .transaction-panel {
             background: white;
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
         }
 
-        .table-header {
+        .panel-heading {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 22px 24px;
+            padding: 21px 23px;
             border-bottom: 1px solid var(--border);
-            gap: 10px;
+            gap: 12px;
         }
 
-        .table-header h5 {
+        .panel-heading h5 {
+            margin: 0;
             font-size: 15px;
             font-weight: 800;
-            margin: 0;
         }
 
-        .table-header p {
+        .panel-heading p {
             margin: 5px 0 0;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
         }
 
-        .data-count {
-            background: #edf3ec;
-            color: var(--primary);
+        .total-badge {
             padding: 7px 12px;
             border-radius: 20px;
-            font-size: 11px;
+            background: #edf3ed;
+            color: var(--primary);
+            font-size: 10px;
             font-weight: 700;
             white-space: nowrap;
         }
 
+        /* FILTER */
+
+        .filter-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 23px;
+            background: #fafcf9;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            max-width: 360px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 11px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .search-input,
+        .status-filter {
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0 12px 0 35px;
+        }
+
+        .status-filter {
+            width: 190px;
+            padding: 0 10px;
+        }
+
+        .search-input:focus,
+        .status-filter:focus {
+            border-color: #8eaf96;
+            box-shadow: 0 0 0 3px rgba(44, 105, 78, .08);
+        }
+
+        /* TABLE */
+
         .table-responsive {
-            padding: 0 24px 15px;
+            padding: 0 15px;
         }
 
         .table {
+            min-width: 1200px;
             margin: 0;
-            white-space: nowrap;
         }
 
         .table thead th {
-            background: white;
-            color: #879188;
+            padding: 16px 11px;
             border-bottom: 1px solid var(--border);
-            border-top: none;
-            padding: 17px 12px;
-            font-size: 10px;
+            color: #879188;
+            font-size: 9px;
             font-weight: 800;
-            letter-spacing: .5px;
+            letter-spacing: .6px;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .table tbody td {
-            padding: 17px 12px;
-            border-color: #f0f2ef;
-            font-size: 12px;
+            padding: 15px 11px;
+            border-color: #edf1ed;
             color: #536057;
+            font-size: 11px;
             vertical-align: middle;
         }
 
@@ -304,84 +483,104 @@
 
         .number-cell {
             color: #a0aaa2 !important;
+            text-align: center;
         }
 
         .customer-name {
-            color: #26352b;
+            display: block;
+            color: var(--text);
+            font-size: 12px;
             font-weight: 700;
         }
 
-        .phone {
-            color: #536057;
+        .customer-phone {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .product-name {
+            color: var(--text);
+            font-weight: 700;
         }
 
         .price {
-            color: #26352b;
-            font-weight: 700;
+            color: var(--primary);
+            font-weight: 800;
+            white-space: nowrap;
         }
 
         .quantity {
-            background: #f1f4f0;
-            color: #536057;
+            display: inline-block;
             padding: 6px 9px;
             border-radius: 5px;
+            background: #edf3ed;
+            color: #41634a;
+            font-size: 10px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
-        /* KTP BUTTON */
+        /* KTP */
+
         .btn-ktp {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             padding: 7px 10px;
+            border: 1px solid #dce8df;
             border-radius: 6px;
-            background: #edf3ec;
-            border: 1px solid #e0e9de;
-            color: #315b3b;
+            background: #edf3ed;
+            color: #315c3e;
             text-decoration: none;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .btn-ktp:hover {
-            background: #dce9da;
+            background: #dceade;
             color: var(--primary);
         }
 
         /* STATUS */
-        .status {
+
+        .status-badge {
             display: inline-block;
             padding: 6px 10px;
-            border-radius: 5px;
+            border-radius: 20px;
             font-size: 10px;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .status-menunggu {
-            background: #fff4dc;
-            color: #a87919;
+            background: #fff2df;
+            color: #a66a16;
         }
 
         .status-disetujui {
-            background: #e5f3e7;
-            color: #327044;
+            background: #e5f4e9;
+            color: #276340;
         }
 
         .status-ditolak {
-            background: #fce9e7;
-            color: #bd5147;
+            background: #fdebea;
+            color: #bd4b43;
         }
 
         .status-lain {
-            background: #f0f1f0;
-            color: #66716a;
+            background: #edf0f1;
+            color: #647078;
         }
 
-        /* ACTION BUTTONS */
+        /* ACTION */
+
         .action-group {
             display: flex;
-            align-items: center;
             gap: 7px;
+            align-items: center;
         }
 
         .btn-approve,
@@ -391,83 +590,97 @@
             justify-content: center;
             gap: 5px;
             padding: 7px 10px;
+            border: none;
             border-radius: 6px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             white-space: nowrap;
+            transition: .2s;
         }
 
         .btn-approve {
-            background: #edf3ec;
-            color: #315b3b;
-            border: 1px solid #e0e9de;
+            background: #e5f4e9;
+            color: #276340;
         }
 
         .btn-approve:hover {
-            background: #dce9da;
-            color: var(--primary);
+            background: #cce8d4;
         }
 
         .btn-reject {
-            background: #fff1ef;
-            color: #c25a4d;
-            border: 1px solid #f5e1de;
+            background: #fff0ee;
+            color: #bd4b43;
         }
 
         .btn-reject:hover {
-            background: #fbe1dd;
-            color: #a83e33;
+            background: #fbdedb;
         }
 
         .processed {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 10px;
+            white-space: nowrap;
         }
 
         /* EMPTY STATE */
+
         .empty-state {
             padding: 55px 20px !important;
             text-align: center;
         }
 
         .empty-state i {
-            font-size: 35px;
-            color: #a6b5a5;
             display: block;
             margin-bottom: 12px;
+            color: #a6b5a5;
+            font-size: 36px;
         }
 
         .empty-state h6 {
             color: var(--text);
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .empty-state p {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
             margin-bottom: 0;
         }
 
-        /* ALERT */
-        .alert {
-            border-radius: 8px;
-            font-size: 12px;
+        /* FOOTER */
+
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 23px;
+            background: #fafcf9;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 10px;
         }
 
-        /* FOOTER */
         .page-footer {
-            margin-top: 28px;
+            padding: 25px 0 5px;
+            color: #9aa69c;
             text-align: center;
-            color: #a0aaa2;
-            font-size: 11px;
+            font-size: 10px;
         }
 
         /* RESPONSIVE */
+
+        @media (max-width: 1200px) {
+            .content {
+                padding: 27px 25px;
+            }
+        }
+
         @media (max-width: 991px) {
             .sidebar {
                 width: 75px;
-                padding: 25px 10px;
+                padding: 23px 9px;
             }
 
             .brand {
@@ -475,9 +688,10 @@
                 padding: 0;
             }
 
-            .brand div,
+            .brand-name,
             .menu-label,
             .sidebar-menu a span,
+            .admin-info,
             .logout-btn span {
                 display: none;
             }
@@ -493,35 +707,82 @@
                 font-size: 20px;
             }
 
+            .admin-card {
+                justify-content: center;
+            }
+
             .main-content {
                 margin-left: 75px;
-                padding: 30px 25px;
             }
         }
 
-        @media (max-width: 576px) {
-            .main-content {
+        @media (max-width: 650px) {
+            .topbar {
+                padding: 0 17px;
+            }
+
+            .content {
                 padding: 22px 15px;
             }
 
-            .topbar {
+            .page-header {
                 align-items: flex-start;
             }
 
-            .page-heading h1 {
-                font-size: 21px;
+            .page-header h1 {
+                font-size: 22px;
             }
 
-            .admin-profile {
+            .header-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-number {
+                font-size: 23px;
+            }
+
+            .filter-area {
+                align-items: stretch;
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .search-wrapper {
+                max-width: none;
+            }
+
+            .status-filter {
+                width: 100%;
+            }
+
+            .panel-heading {
+                padding: 17px;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 17px;
+            }
+
+            .profile-info {
                 display: none;
             }
 
-            .table-header {
-                padding: 18px;
-            }
-
-            .table-responsive {
-                padding: 0 15px 12px;
+            .action-group {
+                flex-direction: column;
+                align-items: stretch;
             }
         }
     </style>
@@ -529,12 +790,19 @@
 
 <body>
 
-    <!-- SIDEBAR -->
+    {{-- SIDEBAR --}}
     <aside class="sidebar">
 
         <a href="{{ route('home') }}" class="brand">
-            <i class="bi bi-mountains"></i>
-            <div>OutdoorRent<span>.</span></div>
+
+            <div class="brand-icon">
+                <i class="bi bi-mountains"></i>
+            </div>
+
+            <div class="brand-name">
+                OutdoorRent<span>.</span>
+            </div>
+
         </a>
 
         <div class="menu-label">MENU UTAMA</div>
@@ -547,11 +815,10 @@
             </a>
 
             <a href="{{ route('admin.penyewaan.index') }}" class="active">
-                <i class="bi bi-clipboard-check"></i>
+                <i class="bi bi-receipt"></i>
                 <span>Data Penyewaan</span>
             </a>
 
-            <!-- MENU DATA PEMBAYARAN -->
             <a href="{{ route('admin.pembayaran.index') }}">
                 <i class="bi bi-credit-card"></i>
                 <span>Data Pembayaran</span>
@@ -566,6 +833,19 @@
 
         <div class="sidebar-bottom">
 
+            <div class="admin-card">
+
+                <div class="admin-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span>Pengelola Sistem</span>
+                </div>
+
+            </div>
+
             <form action="{{ route('admin.logout') }}" method="POST">
                 @csrf
 
@@ -573,7 +853,7 @@
                     onclick="return confirm('Yakin ingin keluar dari akun admin?')">
 
                     <i class="bi bi-box-arrow-left"></i>
-                    <span>Logout</span>
+                    <span>Keluar Sistem</span>
 
                 </button>
             </form>
@@ -583,26 +863,31 @@
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+    {{-- MAIN CONTENT --}}
     <main class="main-content">
 
-        <!-- TOPBAR -->
+        {{-- TOPBAR --}}
         <header class="topbar">
 
-            <div class="page-heading">
-                <h1>Daftar Penyewaan</h1>
-                <p>Kelola dan pantau pemesanan alat outdoor.</p>
+            <div class="breadcrumb">
+
+                <span>Dashboard</span>
+
+                <i class="bi bi-chevron-right" style="font-size:9px"></i>
+
+                <strong>Data Penyewaan</strong>
+
             </div>
 
-            <div class="admin-profile">
-
-                <div class="profile-icon">
-                    <i class="bi bi-person-fill"></i>
-                </div>
+            <div class="profile">
 
                 <div class="profile-info">
                     <strong>Administrator</strong>
-                    <span>Admin</span>
+                    <span>Admin OutdoorRent</span>
+                </div>
+
+                <div class="profile-avatar">
+                    <i class="bi bi-person-fill"></i>
                 </div>
 
             </div>
@@ -610,339 +895,537 @@
         </header>
 
 
-        <!-- ALERT SUCCESS -->
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show">
-                <i class="bi bi-check-circle me-2"></i>
-                {{ session('success') }}
+        {{-- CONTENT --}}
+        <section class="content">
 
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
+            {{-- ALERT SUCCESS --}}
+            @if (session('success'))
 
+                <div class="alert alert-success alert-dismissible fade show mb-4">
 
-        <!-- ALERT ERROR -->
-        @if (session('error'))
-            <div class="alert alert-danger alert-dismissible fade show">
-                <i class="bi bi-exclamation-circle me-2"></i>
-                {{ session('error') }}
+                    <i class="bi bi-check-circle-fill me-2"></i>
 
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        @endif
+                    {{ session('success') }}
 
-
-        <!-- VALIDATION ERROR -->
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <strong>Terjadi kesalahan:</strong>
-
-                <ul class="mb-0 mt-2">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-
-        <!-- SUMMARY -->
-        <div class="row">
-
-            <div class="col-md-6 col-lg-4">
-                <div class="summary-card d-flex justify-content-between align-items-center">
-
-                    <div>
-                        <div class="summary-label">Total Pesanan</div>
-                        <div class="summary-number">
-                            {{ $penyewaans->count() }}
-                        </div>
-                    </div>
-
-                    <div class="summary-icon">
-                        <i class="bi bi-clipboard-data"></i>
-                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert">
+                    </button>
 
                 </div>
-            </div>
+
+            @endif
 
 
-            <div class="col-md-6 col-lg-4">
-                <div class="summary-card d-flex justify-content-between align-items-center">
+            {{-- ALERT ERROR --}}
+            @if (session('error'))
 
-                    <div>
-                        <div class="summary-label">Menunggu Persetujuan</div>
-                        <div class="summary-number">
-                            {{ $penyewaans->where('status', 'menunggu')->count() }}
-                        </div>
-                    </div>
+                <div class="alert alert-danger alert-dismissible fade show mb-4">
 
-                    <div class="summary-icon">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>
 
-                </div>
-            </div>
+                    {{ session('error') }}
 
-
-            <div class="col-md-6 col-lg-4">
-                <div class="summary-card d-flex justify-content-between align-items-center">
-
-                    <div>
-                        <div class="summary-label">Pesanan Disetujui</div>
-                        <div class="summary-number">
-                            {{ $penyewaans->where('status', 'disetujui')->count() }}
-                        </div>
-                    </div>
-
-                    <div class="summary-icon">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert">
+                    </button>
 
                 </div>
-            </div>
 
-        </div>
+            @endif
 
 
-        <!-- TABLE -->
-        <section class="table-card">
+            {{-- VALIDATION ERROR --}}
+            @if ($errors->any())
 
-            <div class="table-header">
+                <div class="alert alert-danger mb-4">
+
+                    <strong>Terjadi kesalahan:</strong>
+
+                    <ul class="mb-0 mt-2">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+
+                </div>
+
+            @endif
+
+
+            {{-- PAGE HEADER --}}
+            <div class="page-header">
 
                 <div>
-                    <h5>Data Penyewaan</h5>
-                    <p>Informasi pesanan dan status penyewaan pelanggan.</p>
+                    <h1>Data Penyewaan</h1>
+
+                    <p>
+                        Kelola dan pantau pemesanan alat outdoor pelanggan.
+                    </p>
                 </div>
 
-                <div class="data-count">
-                    {{ $penyewaans->count() }} Pesanan
+                <div class="header-icon">
+                    <i class="bi bi-clipboard-check"></i>
                 </div>
 
             </div>
 
 
-            <div class="table-responsive">
+            {{-- STATISTICS --}}
+            @php
+                $totalPenyewaan = $penyewaans->count();
 
-                <table class="table">
+                $menungguPersetujuan = $penyewaans->where(
+                    'status',
+                    'menunggu'
+                )->count();
 
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Penyewa</th>
-                            <th>Nomor HP</th>
-                            <th>Foto KTP</th>
-                            <th>Nama Alat</th>
-                            <th>Tanggal Sewa</th>
-                            <th>Tanggal Kembali</th>
-                            <th>Jumlah</th>
-                            <th>Total Harga</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
+                $totalDisetujui = $penyewaans->where(
+                    'status',
+                    'disetujui'
+                )->count();
+            @endphp
 
 
-                    <tbody>
+            <div class="summary-grid">
 
-                        @forelse ($penyewaans as $penyewaan)
+                <div class="summary-card">
+
+                    <div class="summary-top">
+                        <span class="summary-label">Total Pesanan</span>
+
+                        <div class="summary-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                    </div>
+
+                    <div class="summary-number">
+                        {{ $totalPenyewaan }}
+                    </div>
+
+                    <div class="summary-caption">
+                        Seluruh data penyewaan
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-top">
+                        <span class="summary-label">Menunggu Persetujuan</span>
+
+                        <div class="summary-icon">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                    </div>
+
+                    <div class="summary-number">
+                        {{ $menungguPersetujuan }}
+                    </div>
+
+                    <div class="summary-caption">
+                        Pesanan yang perlu diperiksa
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-top">
+                        <span class="summary-label">Pesanan Disetujui</span>
+
+                        <div class="summary-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="summary-number">
+                        {{ $totalDisetujui }}
+                    </div>
+
+                    <div class="summary-caption">
+                        Pesanan berhasil disetujui
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- TRANSACTION PANEL --}}
+            <section class="transaction-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h5>Daftar Penyewaan</h5>
+
+                        <p>
+                            Informasi pesanan dan status penyewaan pelanggan.
+                        </p>
+                    </div>
+
+                    <div class="total-badge">
+                        <i class="bi bi-clipboard-check me-1"></i>
+                        {{ $totalPenyewaan }} Pesanan
+                    </div>
+
+                </div>
+
+
+                {{-- FILTER --}}
+                <div class="filter-area">
+
+                    <div class="search-wrapper">
+
+                        <i class="bi bi-search"></i>
+
+                        <input type="text" id="searchInput" class="search-input"
+                            placeholder="Cari nama penyewa atau alat...">
+
+                    </div>
+
+                    <select class="status-filter" id="statusFilter">
+
+                        <option value="">Semua Status</option>
+
+                        <option value="menunggu">
+                            Menunggu
+                        </option>
+
+                        <option value="disetujui">
+                            Disetujui
+                        </option>
+
+                        <option value="ditolak">
+                            Ditolak
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                {{-- TABLE --}}
+                <div class="table-responsive">
+
+                    <table class="table" id="penyewaanTable">
+
+                        <thead>
 
                             <tr>
-
-                                <td class="number-cell">
-                                    {{ $loop->iteration }}
-                                </td>
-
-                                <td>
-                                    <span class="customer-name">
-                                        {{ $penyewaan->nama_penyewa }}
-                                    </span>
-                                </td>
-
-                                <td class="phone">
-                                    {{ $penyewaan->no_hp }}
-                                </td>
-
-
-                                <!-- FOTO KTP -->
-                                <td>
-                                    @if ($penyewaan->foto_ktp)
-
-                                        <a href="{{ route('admin.penyewaan.foto-ktp', $penyewaan->id) }}" target="_blank"
-                                            rel="noopener noreferrer" class="btn-ktp">
-
-                                            <i class="bi bi-image"></i>
-                                            Lihat KTP
-
-                                        </a>
-
-                                    @else
-
-                                        <span class="status status-ditolak">
-                                            Belum tersedia
-                                        </span>
-
-                                    @endif
-                                </td>
-
-
-                                <td>
-                                    {{ $penyewaan->alat->nama_alat ?? 'Alat tidak ditemukan' }}
-                                </td>
-
-                                <td>
-                                    {{ \Carbon\Carbon::parse($penyewaan->tanggal_sewa)->format('d-m-Y') }}
-                                </td>
-
-                                <td>
-                                    {{ \Carbon\Carbon::parse($penyewaan->tanggal_kembali)->format('d-m-Y') }}
-                                </td>
-
-                                <td>
-                                    <span class="quantity">
-                                        {{ $penyewaan->jumlah }} unit
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="price">
-                                        Rp{{ number_format($penyewaan->total_harga, 0, ',', '.') }}
-                                    </span>
-                                </td>
-
-
-                                <!-- STATUS -->
-                                <td>
-
-                                    @if ($penyewaan->status === 'menunggu')
-
-                                        <span class="status status-menunggu">
-                                            Menunggu
-                                        </span>
-
-                                    @elseif ($penyewaan->status === 'disetujui')
-
-                                        <span class="status status-disetujui">
-                                            Disetujui
-                                        </span>
-
-                                    @elseif ($penyewaan->status === 'ditolak')
-
-                                        <span class="status status-ditolak">
-                                            Ditolak
-                                        </span>
-
-                                    @else
-
-                                        <span class="status status-lain">
-                                            {{ ucfirst($penyewaan->status ?? 'Tidak diketahui') }}
-                                        </span>
-
-                                    @endif
-
-                                </td>
-
-
-                                <!-- ACTION -->
-                                <td>
-
-                                    @if ($penyewaan->status === 'menunggu')
-
-                                        <div class="action-group">
-
-                                            <form action="{{ route('admin.penyewaan.setujui', $penyewaan->id) }}" method="POST"
-                                                onsubmit="return confirm('Setujui pesanan ini? Stok alat akan dikurangi sesuai jumlah pesanan.')">
-
-                                                @csrf
-                                                @method('PATCH')
-
-                                                <button type="submit" class="btn-approve">
-                                                    <i class="bi bi-check-lg"></i>
-                                                    Setujui
-                                                </button>
-
-                                            </form>
-
-
-                                            <form action="{{ route('admin.penyewaan.tolak', $penyewaan->id) }}" method="POST"
-                                                onsubmit="return confirm('Yakin ingin menolak pesanan ini?')">
-
-                                                @csrf
-                                                @method('PATCH')
-
-                                                <button type="submit" class="btn-reject">
-                                                    <i class="bi bi-x-lg"></i>
-                                                    Tolak
-                                                </button>
-
-                                            </form>
-
-                                        </div>
-
-                                    @else
-
-                                        <span class="processed">
-                                            <i class="bi bi-check-circle me-1"></i>
-                                            Sudah diproses
-                                        </span>
-
-                                    @endif
-
-                                </td>
-
+                                <th class="text-center">No.</th>
+                                <th>Nama Penyewa</th>
+                                <th>Nomor HP</th>
+                                <th>Foto KTP</th>
+                                <th>Nama Alat</th>
+                                <th>Tanggal Sewa</th>
+                                <th>Tanggal Kembali</th>
+                                <th>Jumlah</th>
+                                <th>Total Harga</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
                             </tr>
 
-                        @empty
+                        </thead>
 
-                            <tr>
+
+                        <tbody>
+
+                            @forelse ($penyewaans as $penyewaan)
+
+                                @php
+                                    $namaPenyewa = $penyewaan->nama_penyewa ?? '-';
+                                    $namaAlat = $penyewaan->alat->nama_alat ?? 'Alat tidak ditemukan';
+                                    $status = $penyewaan->status;
+
+                                    $namaStatus = match ($status) {
+                                        'menunggu' => 'Menunggu',
+                                        'disetujui' => 'Disetujui',
+                                        'ditolak' => 'Ditolak',
+                                        default => ucfirst($status ?? 'Tidak diketahui'),
+                                    };
+
+                                    $kelasStatus = match ($status) {
+                                        'menunggu' => 'status-menunggu',
+                                        'disetujui' => 'status-disetujui',
+                                        'ditolak' => 'status-ditolak',
+                                        default => 'status-lain',
+                                    };
+                                @endphp
+
+                                <tr class="rental-row" data-name="{{ strtolower($namaPenyewa . ' ' . $namaAlat) }}"
+                                    data-status="{{ $status }}">
+
+                                    <td class="number-cell">
+                                        {{ $loop->iteration }}
+                                    </td>
+
+
+                                    <td>
+                                        <span class="customer-name">
+                                            {{ $namaPenyewa }}
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        <span class="customer-phone">
+                                            <i class="bi bi-telephone me-1"></i>
+                                            {{ $penyewaan->no_hp ?? '-' }}
+                                        </span>
+                                    </td>
+
+
+                                    {{-- FOTO KTP --}}
+                                    <td>
+
+                                        @if ($penyewaan->foto_ktp)
+
+                                            <a href="{{ route('admin.penyewaan.foto-ktp', $penyewaan->id) }}" target="_blank"
+                                                rel="noopener noreferrer" class="btn-ktp">
+
+                                                <i class="bi bi-image"></i>
+                                                Lihat KTP
+
+                                            </a>
+
+                                        @else
+
+                                            <span class="status-badge status-ditolak">
+                                                Belum tersedia
+                                            </span>
+
+                                        @endif
+
+                                    </td>
+
+
+                                    <td>
+                                        <span class="product-name">
+                                            {{ $namaAlat }}
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        {{ \Carbon\Carbon::parse($penyewaan->tanggal_sewa)->format('d-m-Y') }}
+                                    </td>
+
+
+                                    <td>
+                                        {{ \Carbon\Carbon::parse($penyewaan->tanggal_kembali)->format('d-m-Y') }}
+                                    </td>
+
+
+                                    <td>
+                                        <span class="quantity">
+                                            {{ $penyewaan->jumlah }} unit
+                                        </span>
+                                    </td>
+
+
+                                    <td>
+                                        <span class="price">
+                                            Rp{{ number_format($penyewaan->total_harga, 0, ',', '.') }}
+                                        </span>
+                                    </td>
+
+
+                                    {{-- STATUS --}}
+                                    <td>
+
+                                        <span class="status-badge {{ $kelasStatus }}">
+                                            {{ $namaStatus }}
+                                        </span>
+
+                                    </td>
+
+
+                                    {{-- ACTION --}}
+                                    <td>
+
+                                        @if ($penyewaan->status === 'menunggu')
+
+                                            <div class="action-group">
+
+                                                {{-- SETUJUI --}}
+                                                <form action="{{ route('admin.penyewaan.setujui', $penyewaan->id) }}"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Setujui pesanan ini? Stok alat akan dikurangi sesuai jumlah pesanan.')">
+
+                                                    @csrf
+                                                    @method('PATCH')
+
+                                                    <button type="submit" class="btn-approve">
+
+                                                        <i class="bi bi-check-circle"></i>
+                                                        Setujui
+
+                                                    </button>
+
+                                                </form>
+
+
+                                                {{-- TOLAK --}}
+                                                <form action="{{ route('admin.penyewaan.tolak', $penyewaan->id) }}"
+                                                    method="POST" onsubmit="return confirm('Yakin ingin menolak pesanan ini?')">
+
+                                                    @csrf
+                                                    @method('PATCH')
+
+                                                    <button type="submit" class="btn-reject">
+
+                                                        <i class="bi bi-x-circle"></i>
+                                                        Tolak
+
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        @else
+
+                                            <span class="processed">
+                                                <i class="bi bi-check-circle me-1"></i>
+                                                Sudah diproses
+                                            </span>
+
+                                        @endif
+
+                                    </td>
+
+                                </tr>
+
+
+                            @empty
+
+                                <tr>
+
+                                    <td colspan="11" class="empty-state">
+
+                                        <i class="bi bi-inbox"></i>
+
+                                        <h6>Belum Ada Data Penyewaan</h6>
+
+                                        <p>
+                                            Pesanan pelanggan akan muncul di halaman ini.
+                                        </p>
+
+                                    </td>
+
+                                </tr>
+
+                            @endforelse
+
+
+                            {{-- SEARCH EMPTY STATE --}}
+                            <tr id="noSearchResult" style="display:none">
+
                                 <td colspan="11" class="empty-state">
 
-                                    <i class="bi bi-inbox"></i>
+                                    <i class="bi bi-search"></i>
 
-                                    <h6>Belum Ada Data Penyewaan</h6>
+                                    <h6>Data Tidak Ditemukan</h6>
 
                                     <p>
-                                        Pesanan pelanggan akan muncul di halaman ini.
+                                        Coba gunakan kata kunci atau status yang berbeda.
                                     </p>
 
                                 </td>
+
                             </tr>
 
-                        @endforelse
+                        </tbody>
 
-                    </tbody>
+                    </table>
 
-                </table>
+                </div>
 
-            </div>
+
+                {{-- TABLE FOOTER --}}
+                <div class="table-footer">
+
+                    <span id="resultCount">
+                        Menampilkan {{ $totalPenyewaan }} dari {{ $totalPenyewaan }} pesanan
+                    </span>
+
+                    <span>
+                        <i class="bi bi-shield-check me-1"></i>
+                        Data penyewaan OutdoorRent
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            {{-- FOOTER --}}
+            <footer class="page-footer">
+
+                © {{ date('Y') }} OutdoorRent.
+                Sistem Informasi Penyewaan Peralatan Outdoor.
+
+            </footer>
 
         </section>
-
-
-        <!-- BACK BUTTON -->
-        <div class="mt-3">
-
-            <a href="{{ route('admin.alat.index') }}" class="btn btn-outline-secondary btn-sm">
-
-                <i class="bi bi-arrow-left me-1"></i>
-                Kembali ke Kelola Alat
-
-            </a>
-
-        </div>
-
-
-        <!-- FOOTER -->
-        <footer class="page-footer">
-            © {{ date('Y') }} OutdoorRent
-            <br>
-            Sistem Informasi Penyewaan Alat Outdoor.
-        </footer>
 
     </main>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const rows = document.querySelectorAll('.rental-row');
+            const noResult = document.getElementById('noSearchResult');
+            const resultCount = document.getElementById('resultCount');
+
+            function filterTable() {
+
+                const keyword = searchInput.value.toLowerCase().trim();
+                const status = statusFilter.value;
+
+                let visibleCount = 0;
+
+                rows.forEach(function (row) {
+
+                    const name = row.dataset.name;
+                    const rowStatus = row.dataset.status;
+
+                    const matchName = name.includes(keyword);
+                    const matchStatus = !status || rowStatus === status;
+
+                    if (matchName && matchStatus) {
+
+                        row.style.display = '';
+                        visibleCount++;
+
+                    } else {
+
+                        row.style.display = 'none';
+
+                    }
+
+                });
+
+                noResult.style.display = visibleCount === 0 && rows.length > 0 ? '' : 'none';
+
+                resultCount.textContent =
+                    'Menampilkan ' + visibleCount +
+                    ' dari ' + rows.length + ' pesanan';
+
+            }
+
+            searchInput.addEventListener('input', filterTable);
+
+            statusFilter.addEventListener('change', filterTable);
+
+        });
+    </script>
 
 </body>
 

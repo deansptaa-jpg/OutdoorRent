@@ -9,7 +9,9 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -66,7 +68,7 @@
             display: grid;
             place-items: center;
             border-radius: 9px;
-            background: rgba(255,255,255,.12);
+            background: rgba(255, 255, 255, .12);
             color: #b9d8bd;
             font-size: 21px;
         }
@@ -85,7 +87,7 @@
         .menu-label {
             padding: 0 12px;
             margin-bottom: 13px;
-            color: rgba(255,255,255,.43);
+            color: rgba(255, 255, 255, .43);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.4px;
@@ -103,7 +105,7 @@
             gap: 13px;
             padding: 12px 14px;
             border-radius: 8px;
-            color: rgba(255,255,255,.7);
+            color: rgba(255, 255, 255, .7);
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
@@ -116,13 +118,13 @@
 
         .sidebar-menu a:hover,
         .sidebar-menu a.active {
-            background: rgba(255,255,255,.13);
+            background: rgba(255, 255, 255, .13);
             color: white;
         }
 
         .sidebar-bottom {
             margin-top: auto;
-            border-top: 1px solid rgba(255,255,255,.13);
+            border-top: 1px solid rgba(255, 255, 255, .13);
             padding-top: 17px;
         }
 
@@ -163,15 +165,15 @@
             padding: 11px 13px;
             border: 0;
             border-radius: 7px;
-            background: rgba(255,255,255,.08);
-            color: rgba(255,255,255,.8);
+            background: rgba(255, 255, 255, .08);
+            color: rgba(255, 255, 255, .8);
             font-size: 12px;
             font-weight: 600;
             transition: .2s;
         }
 
         .logout-btn:hover {
-            background: rgba(255,255,255,.16);
+            background: rgba(255, 255, 255, .16);
             color: white;
         }
 
@@ -183,6 +185,9 @@
         }
 
         .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 999;
             height: 68px;
             display: flex;
             justify-content: space-between;
@@ -439,7 +444,7 @@
         .search-input:focus,
         .status-filter:focus {
             border-color: #8eaf96;
-            box-shadow: 0 0 0 3px rgba(44,105,78,.08);
+            box-shadow: 0 0 0 3px rgba(44, 105, 78, .08);
         }
 
         /* TABLE */
@@ -856,8 +861,7 @@
             <form action="{{ route('admin.logout') }}" method="POST">
                 @csrf
 
-                <button type="submit"
-                    class="logout-btn"
+                <button type="submit" class="logout-btn"
                     onclick="return confirm('Yakin ingin keluar dari akun admin?')">
 
                     <i class="bi bi-box-arrow-left"></i>
@@ -915,9 +919,7 @@
 
                     {{ session('success') }}
 
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert">
                     </button>
 
                 </div>
@@ -934,9 +936,7 @@
 
                     {{ session('error') }}
 
-                    <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert">
                     </button>
 
                 </div>
@@ -1117,9 +1117,7 @@
 
                         <i class="bi bi-search"></i>
 
-                        <input type="text"
-                            id="searchInput"
-                            class="search-input"
+                        <input type="text" id="searchInput" class="search-input"
                             placeholder="Cari nama penyewa atau alat...">
 
                     </div>
@@ -1203,8 +1201,7 @@
                                 @endphp
 
 
-                                <tr class="payment-row"
-                                    data-name="{{ strtolower($namaPenyewa . ' ' . $namaAlat) }}"
+                                <tr class="payment-row" data-name="{{ strtolower($namaPenyewa . ' ' . $namaAlat) }}"
                                     data-status="{{ $status }}">
 
                                     <td class="number-cell">
@@ -1259,10 +1256,8 @@
 
                                         @if ($pembayaran->bukti_pembayaran)
 
-                                            <a href="{{ route('admin.pembayaran.bukti', $pembayaran->id) }}"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                class="btn-proof">
+                                            <a href="{{ route('admin.pembayaran.bukti', $pembayaran->id) }}" target="_blank"
+                                                rel="noopener noreferrer" class="btn-proof">
 
                                                 <i class="bi bi-image"></i>
                                                 Lihat Bukti
@@ -1313,8 +1308,7 @@
                                             <div class="action-group">
 
                                                 {{-- SETUJUI --}}
-                                                <form
-                                                    action="{{ route('admin.pembayaran.setujui', $pembayaran->id) }}"
+                                                <form action="{{ route('admin.pembayaran.setujui', $pembayaran->id) }}"
                                                     method="POST"
                                                     onsubmit="return confirm('Yakin ingin menyetujui pembayaran ini?')">
 
@@ -1332,19 +1326,15 @@
 
 
                                                 {{-- TOLAK --}}
-                                                <form
-                                                    action="{{ route('admin.pembayaran.tolak', $pembayaran->id) }}"
+                                                <form action="{{ route('admin.pembayaran.tolak', $pembayaran->id) }}"
                                                     method="POST"
                                                     onsubmit="return confirm('Yakin ingin menolak pembayaran ini?')">
 
                                                     @csrf
                                                     @method('PATCH')
 
-                                                    <textarea
-                                                        name="catatan_admin"
-                                                        class="reject-note mb-1"
-                                                        placeholder="Alasan penolakan..."
-                                                        required></textarea>
+                                                    <textarea name="catatan_admin" class="reject-note mb-1"
+                                                        placeholder="Alasan penolakan..." required></textarea>
 
                                                     <button type="submit" class="btn-reject">
 
@@ -1501,4 +1491,5 @@
     </script>
 
 </body>
+
 </html>

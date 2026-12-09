@@ -180,16 +180,15 @@
         }
 
         .topbar {
-            height: 68px;
             position: sticky;
             top: 0;
-            z-index: 900;
+            z-index: 999;
+            height: 68px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             padding: 0 35px;
-            background: rgba(255, 255, 255, .9);
-            backdrop-filter: blur(15px);
+            background: white;
             border-bottom: 1px solid var(--border);
         }
 
