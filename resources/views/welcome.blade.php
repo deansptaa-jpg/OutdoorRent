@@ -1060,7 +1060,7 @@
         <div class="hero-content">
 
             <h1>
-                Perlengkapan Alat Outdoor Original Terbaik di Indonesia.
+                Perlengkapan Alat Outdoor Original Terbaik tes.
             </h1>
 
             <p>
