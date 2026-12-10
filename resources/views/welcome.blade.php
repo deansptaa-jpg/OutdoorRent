@@ -1060,7 +1060,7 @@
         <div class="hero-content">
 
             <h1>
-                Perlengkapan Alat Outdoor Original Terbaik di Indonesia Merdeka.
+                Perlengkapan Alat Outdoor Original Terbaik di Indonesia Raya.
             </h1>
 
             <p>
