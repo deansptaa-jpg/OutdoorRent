@@ -9,6 +9,8 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\Admin\AlatController as AdminAlatController;
 use App\Http\Controllers\Admin\PenyewaanController as AdminPenyewaanController;
 use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
+use App\Http\Controllers\Admin\LaporanKeuanganController;
+use App\Http\Controllers\Admin\PengeluaranController;
 use App\Http\Controllers\Admin\AuthController;
 
 
@@ -118,11 +120,17 @@ Route::prefix('admin')
     ->middleware('auth')
     ->group(function () {
 
+        // ======================================
         // PENGELOLAAN ALAT
+        // ======================================
+
         Route::resource('alat', AdminAlatController::class);
 
 
+        // ======================================
         // PENGELOLAAN PENYEWAAN
+        // ======================================
+
         Route::get('/penyewaan', [
             AdminPenyewaanController::class,
             'index'
@@ -144,7 +152,10 @@ Route::prefix('admin')
         ])->name('penyewaan.foto-ktp');
 
 
+        // ======================================
         // VERIFIKASI PEMBAYARAN
+        // ======================================
+
         Route::get('/pembayaran', [
             AdminPembayaranController::class,
             'index'
@@ -164,5 +175,23 @@ Route::prefix('admin')
             AdminPembayaranController::class,
             'buktiPembayaran'
         ])->name('pembayaran.bukti');
+
+
+        // ======================================
+        // PENGELOLAAN PENGELUARAN
+        // ======================================
+
+        Route::resource('pengeluaran', PengeluaranController::class)
+            ->only(['index', 'store', 'update', 'destroy']);
+
+
+        // ======================================
+        // LAPORAN KEUANGAN
+        // ======================================
+
+        Route::get('/laporan-keuangan', [
+            LaporanKeuanganController::class,
+            'index'
+        ])->name('laporan-keuangan.index');
 
     });
