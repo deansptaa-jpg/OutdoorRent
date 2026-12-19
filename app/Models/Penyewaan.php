@@ -20,6 +20,16 @@ class Penyewaan extends Model
         'total_harga',
         'status',
         'status_token',
+        'status_pengembalian',
+        'tanggal_pengembalian_aktual',
+        'kondisi_pengembalian',
+        'catatan_pengembalian',
+    ];
+
+    protected $casts = [
+        'tanggal_sewa' => 'date',
+        'tanggal_kembali' => 'date',
+        'tanggal_pengembalian_aktual' => 'datetime',
     ];
 
     // Relasi ke alat

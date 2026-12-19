@@ -11,7 +11,9 @@ use App\Http\Controllers\Admin\PenyewaanController as AdminPenyewaanController;
 use App\Http\Controllers\Admin\PembayaranController as AdminPembayaranController;
 use App\Http\Controllers\Admin\LaporanKeuanganController;
 use App\Http\Controllers\Admin\PengeluaranController;
+use App\Http\Controllers\Admin\PengembalianController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
 
 
 // ==========================================
@@ -24,7 +26,7 @@ Route::get('/', function () {
 
 
 // ==========================================
-// KATALOG UNTUK PELANGGAN
+// KATALOG PELANGGAN
 // ==========================================
 
 Route::get('/katalog', [AlatController::class, 'index'])
@@ -32,7 +34,7 @@ Route::get('/katalog', [AlatController::class, 'index'])
 
 
 // ==========================================
-// PEMESANAN UNTUK PELANGGAN
+// PEMESANAN PELANGGAN
 // ==========================================
 
 Route::get('/penyewaan/{id}', [PenyewaanController::class, 'create'])
@@ -43,7 +45,7 @@ Route::post('/penyewaan', [PenyewaanController::class, 'store'])
 
 
 // ==========================================
-// STATUS PESANAN UNTUK PELANGGAN
+// STATUS PESANAN
 // ==========================================
 
 Route::get('/status-pesanan/{token}', [
@@ -51,20 +53,10 @@ Route::get('/status-pesanan/{token}', [
     'status'
 ])->name('penyewaan.status');
 
-
-// ==========================================
-// INFORMASI PENGAMBILAN PESANAN
-// ==========================================
-
 Route::get('/informasi-pengambilan/{token}', [
     PenyewaanController::class,
     'pengambilan'
 ])->name('penyewaan.pengambilan');
-
-
-// ==========================================
-// CEK STATUS PESANAN UNTUK PELANGGAN
-// ==========================================
 
 Route::get('/cek-status-pesanan', [
     PenyewaanController::class,
@@ -78,7 +70,7 @@ Route::post('/cek-status-pesanan', [
 
 
 // ==========================================
-// PEMBAYARAN UNTUK PELANGGAN
+// PEMBAYARAN PELANGGAN
 // ==========================================
 
 Route::get('/pembayaran/{token}', [
@@ -93,7 +85,7 @@ Route::post('/pembayaran/{token}', [
 
 
 // ==========================================
-// LOGIN DAN LOGOUT ADMIN
+// LOGIN ADMIN
 // ==========================================
 
 Route::middleware('guest')->group(function () {
@@ -106,13 +98,18 @@ Route::middleware('guest')->group(function () {
 
 });
 
+
+// ==========================================
+// LOGOUT ADMIN
+// ==========================================
+
 Route::post('/admin/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('admin.logout');
 
 
 // ==========================================
-// HALAMAN ADMIN — WAJIB LOGIN
+// HALAMAN ADMIN
 // ==========================================
 
 Route::prefix('admin')
@@ -120,17 +117,18 @@ Route::prefix('admin')
     ->middleware('auth')
     ->group(function () {
 
-        // ======================================
-        // PENGELOLAAN ALAT
-        // ======================================
+        // DASHBOARD
+        Route::get('/dashboard', [
+            DashboardController::class,
+            'index'
+        ])->name('dashboard');
 
+
+        // MANAJEMEN ALAT
         Route::resource('alat', AdminAlatController::class);
 
 
-        // ======================================
-        // PENGELOLAAN PENYEWAAN
-        // ======================================
-
+        // PENYEWAAN
         Route::get('/penyewaan', [
             AdminPenyewaanController::class,
             'index'
@@ -152,10 +150,24 @@ Route::prefix('admin')
         ])->name('penyewaan.foto-ktp');
 
 
-        // ======================================
-        // VERIFIKASI PEMBAYARAN
-        // ======================================
+        // PENGEMBALIAN
+        Route::get('/pengembalian', [
+            PengembalianController::class,
+            'index'
+        ])->name('pengembalian.index');
 
+        Route::get('/pengembalian/{id}', [
+            PengembalianController::class,
+            'show'
+        ])->name('pengembalian.show');
+
+        Route::patch('/pengembalian/{id}/konfirmasi', [
+            PengembalianController::class,
+            'konfirmasi'
+        ])->name('pengembalian.konfirmasi');
+
+
+        // PEMBAYARAN
         Route::get('/pembayaran', [
             AdminPembayaranController::class,
             'index'
@@ -177,18 +189,12 @@ Route::prefix('admin')
         ])->name('pembayaran.bukti');
 
 
-        // ======================================
-        // PENGELOLAAN PENGELUARAN
-        // ======================================
-
+        // PENGELUARAN
         Route::resource('pengeluaran', PengeluaranController::class)
             ->only(['index', 'store', 'update', 'destroy']);
 
 
-        // ======================================
         // LAPORAN KEUANGAN
-        // ======================================
-
         Route::get('/laporan-keuangan', [
             LaporanKeuanganController::class,
             'index'
